@@ -851,6 +851,19 @@ if (viewer) {
     { root: viewer, rootMargin: "200% 0px" },
   );
 
+  // На старті: якщо сторінка за 100 % ширша за в'юер (телефон), зменшуємо масштаб до
+  // ширини екрана, щоб не гортати вбік. Ширше вікно лишає 100 %. Далі зум — ручний.
+  async function fitToWidth() {
+    const first = await pdf.getPage(1);
+    const natural = first.getViewport({ scale: 1 }).width;
+    const room = viewer.clientWidth - 16;
+    if (room <= 0 || natural <= room) {
+      return;
+    }
+    scale = Math.min(Math.max(Math.floor((room / natural) * 100) / 100, MIN_SCALE), MAX_SCALE);
+    viewer.dispatchEvent(new CustomEvent("reader:fitted", { detail: { scale } }));
+  }
+
   async function reflow() {
     const first = await pdf.getPage(1);
     const estimate = first.getViewport({ scale });
@@ -1128,6 +1141,7 @@ if (viewer) {
   try {
 
     pdf = await pdfjsLib.getDocument({ url: viewer.dataset.fileUrl }).promise;
+    await fitToWidth();
     await reflow();
 
     const params = new URLSearchParams(location.search);

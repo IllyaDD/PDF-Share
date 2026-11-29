@@ -70,6 +70,8 @@ class ProfileForm(forms.ModelForm):
             "email",
             Submit("submit", _("Зберегти"), css_class="btn btn-primary mt-3"),
         )
+        # Як у RegistrationForm: без вбудованої підказки Django про 150 символів.
+        self.fields["username"].help_text = ""
 
     def save(self, commit=True):
         if "email" in self.changed_data:
