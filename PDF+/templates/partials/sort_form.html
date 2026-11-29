@@ -1,0 +1,19 @@
+{% load i18n static %}
+{# Сортування книг (?sort=, book_library/sorting.py). Пошуковий запит і область їдуть прихованими полями, тож пошук не скидається. #}
+<form method="get" class="sort-form" data-sort-form>
+  {% if query %}
+    <input type="hidden" name="q" value="{{ query }}">
+    {% if search_scope %}<input type="hidden" name="scope" value="{{ search_scope }}">{% endif %}
+  {% endif %}
+  <label for="book-sort" class="sort-form-label">
+    <i class="bi bi-sort-down" aria-hidden="true"></i>{% translate "Сортування" %}
+  </label>
+  <select id="book-sort" name="sort" class="form-select form-select-sm" data-sort-select>
+    {% for value, label in book_sorts %}
+      <option value="{{ value }}"{% if value == book_sort %} selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  {# Без JS — звичайна кнопка; js/sort-form.js ховає її й застосовує вибір одразу. #}
+  <button type="submit" class="btn btn-sm btn-outline-secondary" data-sort-apply>{% translate "Застосувати" %}</button>
+</form>
+<script src="{% static 'js/sort-form.js' %}" defer></script>

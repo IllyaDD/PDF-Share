@@ -119,6 +119,29 @@
   }
 }
 
+/* Сортування книг (partials/sort_form.html) — праворуч над списком. */
+.sort-form {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.sort-form-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  font-size: .8125rem;
+  color: var(--bs-secondary-color);
+  white-space: nowrap;
+}
+
+.sort-form .form-select {
+  width: auto;
+  min-width: 0;
+}
+
 .book-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
