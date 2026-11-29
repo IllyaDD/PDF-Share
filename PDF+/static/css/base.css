@@ -24,6 +24,31 @@ h1, h2, h3, h4, h5, h6,
   --bs-btn-border-radius: var(--bs-border-radius);
 }
 
+/* Пошук (partials/search_form.html) на телефоні: без іконки-префікса й з кнопкою-іконкою,
+   щоб полю лишилось місце поруч зі select «Усюди». Схована іконка й далі :first-child,
+   тож Bootstrap знімає полю ліве скруглення — повертаємо його. */
+@media (max-width: 575.98px) {
+  .search-form .search-form-icon {
+    display: none;
+  }
+
+  .search-form .input-group > .form-control {
+    margin-left: 0;
+    border-top-left-radius: var(--bs-border-radius);
+    border-bottom-left-radius: var(--bs-border-radius);
+  }
+
+  .search-form .form-select {
+    padding-left: .625rem;
+    padding-right: 1.875rem;
+    background-position: right .5rem center;
+  }
+
+  .search-form .input-group > .btn {
+    --bs-btn-padding-x: .875rem;
+  }
+}
+
 .btn-tall {
   --bs-btn-padding-y: .75rem;
   --bs-btn-padding-x: 1.5rem;

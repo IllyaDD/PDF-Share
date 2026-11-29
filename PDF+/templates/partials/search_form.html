@@ -1,7 +1,8 @@
 {% load i18n static %}
-<form method="get" class="mb-4" role="search">
+<form method="get" class="search-form mb-4" role="search">
   <div class="input-group">
-    <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
+    {# На телефоні іконку ховаємо, а «Знайти» стає іконкою — інакше полю лишається кілька символів. #}
+    <span class="input-group-text bg-body search-form-icon"><i class="bi bi-search"></i></span>
     <input type="search" name="q" value="{{ query }}" class="form-control"
            placeholder="{{ placeholder|default:_("Пошук за назвою…") }}" aria-label="{% translate "Пошук" %}">
     {% if search_scopes %}
@@ -18,7 +19,10 @@
         <i class="bi bi-x-lg"></i>
       </a>
     {% endif %}
-    <button type="submit" class="btn btn-outline-primary">{% translate "Знайти" %}</button>
+    <button type="submit" class="btn btn-outline-primary" aria-label="{% translate "Знайти" %}">
+      <i class="bi bi-search d-sm-none" aria-hidden="true"></i>
+      <span class="d-none d-sm-inline">{% translate "Знайти" %}</span>
+    </button>
   </div>
 </form>
 {% if search_scopes %}<script src="{% static 'js/search-form.js' %}" defer></script>{% endif %}

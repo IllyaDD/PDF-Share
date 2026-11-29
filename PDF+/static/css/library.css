@@ -397,6 +397,34 @@
   color: var(--app-primary);
 }
 
+/* До md колонки «Оновлено» й «Доступ» сховані, тож таблиця має вміститись без
+   горизонтального скролу: фіксований layout віддає назві залишок ширини, і довга
+   назва обрізається трикрапкою замість розпирати рядок. */
+@media (max-width: 767.98px) {
+  .book-table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .book-table > thead th,
+  .book-table > tbody td {
+    padding-left: .75rem;
+    padding-right: .75rem;
+  }
+
+  .book-table .book-table-notes {
+    width: 5.75rem;
+  }
+
+  .book-table .book-table-actions {
+    width: 6rem;
+  }
+
+  .book-table .tile-icon {
+    display: none;
+  }
+}
+
 .access-badge {
   display: inline-flex;
   align-items: center;

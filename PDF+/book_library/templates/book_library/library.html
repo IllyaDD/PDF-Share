@@ -81,10 +81,10 @@
             <thead>
               <tr>
                 <th scope="col">{% translate "Назва" %}</th>
-                <th scope="col">{% translate "Нотатки" %}</th>
+                <th scope="col" class="book-table-notes">{% translate "Нотатки" %}</th>
                 <th scope="col" class="d-none d-md-table-cell">{% translate "Оновлено" %}</th>
                 {% if is_owner %}<th scope="col" class="d-none d-md-table-cell">{% translate "Доступ" %}</th>{% endif %}
-                <th scope="col"><span class="visually-hidden">{% translate "Дії" %}</span></th>
+                <th scope="col" class="book-table-actions"><span class="visually-hidden">{% translate "Дії" %}</span></th>
               </tr>
             </thead>
             <tbody>
