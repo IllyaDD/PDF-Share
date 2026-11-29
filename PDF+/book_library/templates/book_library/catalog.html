@@ -11,6 +11,7 @@
       {% blocktranslate with result_count=books|length %}Знайдено за «{{ query }}»: {{ result_count }}{% endblocktranslate %}
     </h2>
     {% if books %}
+      {% if books|length > 1 %}{% include "partials/sort_form.html" %}{% endif %}
       <div class="book-grid">
         {% for book in books %}{% include "partials/book_card.html" with show_folder=True %}{% endfor %}
       </div>

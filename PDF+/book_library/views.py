@@ -37,6 +37,7 @@ from .forms import BookForm, FolderForm
 from .library_copies import add_to_library, catalog_books
 from .models import Book, Folder, ReadingProgress
 from .progress import record_progress, visible_progress
+from .sorting import BOOK_SORTS, requested_sort, sort_books
 
 
 def _folder_crumbs(folder):
@@ -237,11 +238,14 @@ def favorites_view(request):
     for favorite in favorites:
         favorite.book.note_count = favorite.note_count
         books.append(favorite.book)
+    sort = requested_sort(request)
     return render(
         request,
         "book_library/favorites.html",
         {
-            "books": books,
+            "books": sort_books(books, sort, request.user),
+            "book_sort": sort,
+            "book_sorts": BOOK_SORTS,
             "page_title": _("Обране"),
             "page_subtitle": _("Книги, позначені зірочкою"),
             "library_url": reverse("book_library:library"),
@@ -262,6 +266,7 @@ def library_view(request, pk=None):
     scope = request.GET.get("scope", "all")
     if scope not in dict(SEARCH_SCOPES):
         scope = "all"
+    sort = requested_sort(request)
 
     if pk is not None:
         folder = get_object_or_404(visible_folders(request.user, request.session), pk=pk)
@@ -309,6 +314,8 @@ def library_view(request, pk=None):
         }
         continue_reading = _recent_progress(request).first()
 
+    books = sort_books(books, sort, request.user)
+
     return render(
         request,
         "book_library/library.html",
@@ -319,6 +326,8 @@ def library_view(request, pk=None):
             "query": query,
             "search_scope": scope,
             "search_scopes": SEARCH_SCOPES,
+            "book_sort": sort,
+            "book_sorts": BOOK_SORTS,
             "result_count": len(folders) + len(books) if query else 0,
             "is_owner": is_owner,
             "in_catalog": is_catalog_folder(folder) if folder else False,
@@ -338,6 +347,7 @@ def library_view(request, pk=None):
 @login_required
 def shared_with_me_view(request):
     catalog_ids = catalog_folder_ids()
+    sort = requested_sort(request)
     shared_books = visible_books(request.user, request.session).exclude(owner=request.user)
     shared_folders = visible_folders(request.user, request.session).exclude(owner=request.user)
     if catalog_ids:
@@ -348,7 +358,11 @@ def shared_with_me_view(request):
         request,
         "book_library/shared_with_me.html",
         {
-            "shared_books": _with_note_count(shared_books, request.user),
+            "shared_books": sort_books(
+                _with_note_count(shared_books, request.user), sort, request.user
+            ),
+            "book_sort": sort,
+            "book_sorts": BOOK_SORTS,
             "shared_folders": _with_folder_stats(shared_folders),
             "page_title": _("Поділилися зі мною"),
         },
@@ -358,6 +372,7 @@ def shared_with_me_view(request):
 @login_required
 def catalog_view(request):
     query = request.GET.get("q", "").strip()
+    sort = requested_sort(request)
     folders = _with_folder_stats(catalog_root_folders())
     books = []
 
@@ -369,6 +384,7 @@ def catalog_view(request):
             .order_by("title"),
             query,
         )
+        books = sort_books(books, sort, request.user)
 
     return render(
         request,
@@ -377,6 +393,8 @@ def catalog_view(request):
             "folders": folders,
             "books": books,
             "query": query,
+            "book_sort": sort,
+            "book_sorts": BOOK_SORTS,
             "page_title": _("Каталог"),
             "page_subtitle": _("Матеріали, доступні всім користувачам"),
         },

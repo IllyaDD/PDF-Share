@@ -2019,3 +2019,99 @@ class ReplacedFileAutocommitTests(TransactionTestCase):
         self.replace(copy)
         self.assertNotEqual(copy.file.name, source.file.name)
         self.assertTrue(source.file.storage.exists(source.file.name))
+
+
+@override_settings(MEDIA_ROOT=TEST_MEDIA_ROOT, STORAGES=FILESYSTEM_STORAGES)
+class BookSortTests(TestCase):
+    """?sort= на списках книг: український алфавіт, прочитаність, кількість сторінок."""
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username="sortuvalnyk", email="sort@example.com", password="parol-parol-42"
+        )
+        self.client.force_login(self.user)
+        self.folder = Folder.objects.create(owner=self.user, name="Полиця")
+        # «Їжак» і «Історія» в локалі C стали б перед «Абеткою» — тут мають іти після.
+        titles_pages = [("Їжак", 30), ("Абетка", 10), ("історія", 50), ("Ґудзик", 20)]
+        self.books = {
+            title: Book.objects.create(
+                owner=self.user, folder=self.folder, title=title, file=make_pdf(), page_count=pages
+            )
+            for title, pages in titles_pages
+        }
+        self.url = reverse("book_library:folder", args=[self.folder.pk])
+
+    def titles(self, response):
+        return [book.title for book in response.context["books"]]
+
+    def test_title_key_follows_ukrainian_alphabet(self):
+        from .sorting import title_key
+
+        words = ["яблуко", "Їжак", "історія", "ґава", "Гора", "м'ята", "мама", "Zebra", "1 клас"]
+        self.assertEqual(
+            sorted(words, key=title_key),
+            ["1 клас", "Zebra", "Гора", "ґава", "історія", "Їжак", "мама", "м'ята", "яблуко"],
+        )
+
+    def test_title_ascending_and_descending(self):
+        response = self.client.get(self.url, {"sort": "title"})
+        self.assertEqual(self.titles(response), ["Абетка", "Ґудзик", "історія", "Їжак"])
+        response = self.client.get(self.url, {"sort": "-title"})
+        self.assertEqual(self.titles(response), ["Їжак", "історія", "Ґудзик", "Абетка"])
+
+    def test_pages_both_directions(self):
+        response = self.client.get(self.url, {"sort": "-pages"})
+        self.assertEqual(self.titles(response), ["історія", "Їжак", "Ґудзик", "Абетка"])
+        response = self.client.get(self.url, {"sort": "pages"})
+        self.assertEqual(self.titles(response), ["Абетка", "Ґудзик", "Їжак", "історія"])
+
+    def test_read_order_puts_unread_last(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from .progress import record_progress
+
+        now = timezone.now()
+        record_progress(self.user, self.books["Їжак"], 3, now - timedelta(days=5))
+        record_progress(self.user, self.books["Ґудзик"], 2, now - timedelta(hours=1))
+
+        response = self.client.get(self.url, {"sort": "-read"})
+        self.assertEqual(self.titles(response), ["Ґудзик", "Їжак", "Абетка", "історія"])
+        response = self.client.get(self.url, {"sort": "read"})
+        self.assertEqual(self.titles(response), ["Їжак", "Ґудзик", "Абетка", "історія"])
+
+    def test_read_order_ignores_other_users_progress(self):
+        from django.utils import timezone
+
+        from .progress import record_progress
+
+        stranger = User.objects.create_user(
+            username="inshyi", email="inshyi@example.com", password="parol-parol-42"
+        )
+        record_progress(stranger, self.books["Абетка"], 1, timezone.now())
+        response = self.client.get(self.url, {"sort": "-read"})
+        # Ніхто з цих книг у нашого користувача не читав — порядок за назвою.
+        self.assertEqual(self.titles(response), ["Абетка", "Ґудзик", "історія", "Їжак"])
+
+    def test_unknown_sort_falls_back_to_default(self):
+        response = self.client.get(self.url, {"sort": "hack"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["book_sort"], "")
+
+    def test_sort_kept_with_search_and_selected_in_form(self):
+        response = self.client.get(
+            reverse("book_library:library"), {"q": "к", "scope": "books", "sort": "-pages"}
+        )
+        self.assertEqual(self.titles(response), ["Їжак", "Ґудзик", "Абетка"])
+        self.assertContains(response, '<input type="hidden" name="sort" value="-pages">', html=True)
+        self.assertContains(response, '<input type="hidden" name="q" value="к">', html=True)
+        self.assertContains(response, '<option value="-pages" selected>', html=False)
+
+    def test_favorites_sorted(self):
+        from .favorites import set_favorite
+
+        for book in self.books.values():
+            set_favorite(self.user, book, True)
+        response = self.client.get(reverse("book_library:favorites"), {"sort": "title"})
+        self.assertEqual(self.titles(response), ["Абетка", "Ґудзик", "історія", "Їжак"])

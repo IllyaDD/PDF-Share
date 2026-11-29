@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PDF+\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 09:58+0200\n"
+"POT-Creation-Date: 2026-11-29 23:15+0200\n"
 "PO-Revision-Date: 2026-10-12 00:00+0000\n"
 "Last-Translator: IllyaDD\n"
 "Language-Team: English\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: annotations/api.py:61 annotations/validators.py:129
-#: annotations/validators.py:144 book_library/views.py:604
+#: annotations/validators.py:144 book_library/views.py:622
 msgid "очікується JSON-об'єкт"
 msgstr "a JSON object is expected"
 
@@ -77,7 +77,7 @@ msgid "Список прямокутників у PDF user space: [{x0, y0, x1, 
 msgstr "List of rectangles in PDF user space: [{x0, y0, x1, y1}, ...]"
 
 #: annotations/templates/annotations/annotation_list.html:4
-#: annotations/views.py:64 book_library/templates/book_library/library.html:84
+#: annotations/views.py:64 book_library/templates/book_library/library.html:85
 msgid "Нотатки"
 msgstr "Notes"
 
@@ -88,7 +88,7 @@ msgid "Відкрити книгу"
 msgstr "Open book"
 
 #: annotations/templates/annotations/annotation_list.html:22
-#: book_library/templates/book_library/book_reader.html:172
+#: book_library/templates/book_library/book_reader.html:179
 msgid "Без групи"
 msgstr "No topic"
 
@@ -266,13 +266,13 @@ msgstr "these fields cannot be changed: %(fields)s"
 msgid "нема що оновлювати"
 msgstr "nothing to update"
 
-#: annotations/views.py:62 book_library/views.py:52 book_library/views.py:326
+#: annotations/views.py:62 book_library/views.py:53 book_library/views.py:335
 msgid "Бібліотека"
 msgstr "Library"
 
 #: annotations/views.py:66
 #: book_library/templates/book_library/book_detail.html:148
-#: book_library/templates/book_library/book_reader.html:130
+#: book_library/templates/book_library/book_reader.html:131
 #: templates/partials/book_actions.html:13
 msgid "Мої нотатки"
 msgstr "My notes"
@@ -329,11 +329,11 @@ msgstr "— library root —"
 
 #: book_library/forms.py:70 book_library/forms.py:109
 #: book_library/templates/book_library/book_detail.html:201 sharing/forms.py:29
-#: users/forms.py:68
+#: users/forms.py:71
 msgid "Зберегти"
 msgstr "Save"
 
-#: book_library/forms.py:79 book_library/templates/book_library/library.html:83
+#: book_library/forms.py:79 book_library/templates/book_library/library.html:84
 msgid "Назва"
 msgstr "Title"
 
@@ -413,6 +413,34 @@ msgstr ""
 msgid "У документі нема жодної сторінки."
 msgstr "The document has no pages."
 
+#: book_library/sorting.py:15
+msgid "За замовчуванням"
+msgstr "Default"
+
+#: book_library/sorting.py:16
+msgid "Назва: А–Я"
+msgstr "Title: A–Z"
+
+#: book_library/sorting.py:17
+msgid "Назва: Я–А"
+msgstr "Title: Z–A"
+
+#: book_library/sorting.py:18
+msgid "Нещодавно прочитані"
+msgstr "Recently read"
+
+#: book_library/sorting.py:19
+msgid "Давно прочитані"
+msgstr "Read long ago"
+
+#: book_library/sorting.py:20
+msgid "Більше сторінок"
+msgstr "Most pages"
+
+#: book_library/sorting.py:21
+msgid "Менше сторінок"
+msgstr "Fewest pages"
+
 #: book_library/templates/book_library/book_detail.html:11
 #, python-format
 msgid "Продовжити з с. %(page)s"
@@ -425,7 +453,7 @@ msgstr "Read"
 
 #: book_library/templates/book_library/book_detail.html:19
 #: templates/partials/book_actions.html:31
-#: users/templates/users/profile.html:19
+#: users/templates/users/profile.html:20
 msgid "Редагувати"
 msgstr "Edit"
 
@@ -669,6 +697,7 @@ msgid "Збільшити"
 msgstr "Zoom in"
 
 #: book_library/templates/book_library/book_reader.html:43
+#: book_library/templates/book_library/book_reader.html:128
 msgid "Панель нотаток"
 msgstr "Notes panel"
 
@@ -680,9 +709,9 @@ msgid "Поділитися"
 msgstr "Share"
 
 #: book_library/templates/book_library/book_reader.html:57
-#: book_library/templates/book_library/book_reader.html:229
+#: book_library/templates/book_library/book_reader.html:236
 #: sharing/templates/sharing/group_join.html:35 templates/nav.html:31
-#: users/forms.py:49 users/templates/users/login.html:18
+#: users/forms.py:52 users/templates/users/login.html:18
 #: users/templates/users/password_reset_complete.html:13
 #: users/templates/users/register.html:18
 msgid "Увійти"
@@ -700,7 +729,7 @@ msgstr "All textbooks"
 
 #: book_library/templates/book_library/book_reader.html:67
 #: book_library/templates/book_library/home.html:29
-#: book_library/templates/book_library/recent.html:4 book_library/views.py:214
+#: book_library/templates/book_library/recent.html:4 book_library/views.py:215
 #: templates/partials/sidebar.html:10
 msgid "Нещодавні"
 msgstr "Recent"
@@ -746,77 +775,82 @@ msgstr "Next page"
 msgid "В кінець"
 msgstr "Last page"
 
-#: book_library/templates/book_library/book_reader.html:135
-#: book_library/templates/book_library/book_reader.html:170
-#: book_library/templates/book_library/book_reader.html:206
+#: book_library/templates/book_library/book_reader.html:137
+#: book_library/templates/book_library/book_reader.html:177
+#: book_library/templates/book_library/book_reader.html:213
 msgid "Усі"
 msgstr "All"
 
-#: book_library/templates/book_library/book_reader.html:142
+#: book_library/templates/book_library/book_reader.html:141
+#: templates/partials/messages.html:7
+msgid "Закрити"
+msgstr "Close"
+
+#: book_library/templates/book_library/book_reader.html:149
 msgid "Чиї нотатки показувати"
 msgstr "Whose notes to show"
 
-#: book_library/templates/book_library/book_reader.html:144
+#: book_library/templates/book_library/book_reader.html:151
 msgid "Мої"
 msgstr "Mine"
 
-#: book_library/templates/book_library/book_reader.html:149
+#: book_library/templates/book_library/book_reader.html:156
 #, python-format
 msgid "Нотатки організатора %(owner)s — лише для читання"
 msgstr "Organizer %(owner)s's notes — read only"
 
-#: book_library/templates/book_library/book_reader.html:150
+#: book_library/templates/book_library/book_reader.html:157
 msgid "Організатор"
 msgstr "Organizer"
 
-#: book_library/templates/book_library/book_reader.html:155
+#: book_library/templates/book_library/book_reader.html:162
 msgid "Нотатки організатора — лише для читання."
 msgstr "Organizer's notes — read only."
 
-#: book_library/templates/book_library/book_reader.html:163
+#: book_library/templates/book_library/book_reader.html:170
 msgid "Теми"
 msgstr "Topics"
 
-#: book_library/templates/book_library/book_reader.html:165
-#: book_library/templates/book_library/book_reader.html:268
+#: book_library/templates/book_library/book_reader.html:172
+#: book_library/templates/book_library/book_reader.html:275
 msgid "Тема"
 msgstr "Topic"
 
-#: book_library/templates/book_library/book_reader.html:168
+#: book_library/templates/book_library/book_reader.html:175
 msgid "Тема нотаток"
 msgstr "Notes topic"
 
-#: book_library/templates/book_library/book_reader.html:181
-#: book_library/templates/book_library/book_reader.html:273
+#: book_library/templates/book_library/book_reader.html:188
+#: book_library/templates/book_library/book_reader.html:280
 msgid "Назва нової теми"
 msgstr "New topic name"
 
-#: book_library/templates/book_library/book_reader.html:182
-#: book_library/templates/book_library/book_reader.html:274
+#: book_library/templates/book_library/book_reader.html:189
+#: book_library/templates/book_library/book_reader.html:281
 msgid "Створити"
 msgstr "Create"
 
-#: book_library/templates/book_library/book_reader.html:184
+#: book_library/templates/book_library/book_reader.html:191
 #: templates/partials/confirm_modal.html:13 templates/partials/form_card.html:5
 #: templates/partials/form_card.html:20 templates/partials/move_modal.html:26
 #: users/templates/users/password_change_form.html:16
-#: users/templates/users/profile.html:62
+#: users/templates/users/profile.html:63
 msgid "Скасувати"
 msgstr "Cancel"
 
-#: book_library/templates/book_library/book_reader.html:196
+#: book_library/templates/book_library/book_reader.html:203
 msgid "Навігація по мітках"
 msgstr "Highlight navigation"
 
-#: book_library/templates/book_library/book_reader.html:197
+#: book_library/templates/book_library/book_reader.html:204
 msgid "Попередня мітка"
 msgstr "Previous highlight"
 
-#: book_library/templates/book_library/book_reader.html:200
+#: book_library/templates/book_library/book_reader.html:207
 msgid "Наступна мітка"
 msgstr "Next highlight"
 
-#: book_library/templates/book_library/book_reader.html:215
+#: book_library/templates/book_library/book_reader.html:222
 msgid ""
 "У документі нема текстового шару — схоже, це скан. Виділення тексту тут не "
 "працюватиме."
@@ -824,49 +858,49 @@ msgstr ""
 "The document has no text layer — it looks like a scan. Text selection will "
 "not work here."
 
-#: book_library/templates/book_library/book_reader.html:227
+#: book_library/templates/book_library/book_reader.html:234
 msgid "Нотаток ще немає"
 msgstr "No notes yet"
 
-#: book_library/templates/book_library/book_reader.html:227
+#: book_library/templates/book_library/book_reader.html:234
 msgid "Виділіть текст у книзі, щоб створити перше виділення."
 msgstr "Select text in the book to create your first highlight."
 
-#: book_library/templates/book_library/book_reader.html:229
+#: book_library/templates/book_library/book_reader.html:236
 msgid "Нотатки для зареєстрованих"
 msgstr "Notes are for registered users"
 
-#: book_library/templates/book_library/book_reader.html:229
+#: book_library/templates/book_library/book_reader.html:236
 msgid "Увійдіть, щоб робити виділення у цій книзі."
 msgstr "Log in to highlight this book."
 
-#: book_library/templates/book_library/book_reader.html:244
+#: book_library/templates/book_library/book_reader.html:251
 #, python-format
 msgid "Виділити: %(label)s"
 msgstr "Highlight: %(label)s"
 
-#: book_library/templates/book_library/book_reader.html:250
+#: book_library/templates/book_library/book_reader.html:257
 msgid "Нотатка"
 msgstr "Note"
 
-#: book_library/templates/book_library/book_reader.html:253
+#: book_library/templates/book_library/book_reader.html:260
 msgid "Копіювати"
 msgstr "Copy"
 
-#: book_library/templates/book_library/book_reader.html:263
+#: book_library/templates/book_library/book_reader.html:270
 #, python-format
 msgid "Перефарбувати: %(label)s"
 msgstr "Recolor: %(label)s"
 
-#: book_library/templates/book_library/book_reader.html:269
+#: book_library/templates/book_library/book_reader.html:276
 msgid "Тема нотатки"
 msgstr "Note topic"
 
-#: book_library/templates/book_library/book_reader.html:280
+#: book_library/templates/book_library/book_reader.html:287
 msgid "Коментар до виділення…"
 msgstr "Comment on the highlight…"
 
-#: book_library/templates/book_library/book_reader.html:288
+#: book_library/templates/book_library/book_reader.html:295
 msgid "Готово"
 msgstr "Done"
 
@@ -874,7 +908,7 @@ msgstr "Done"
 #: book_library/templates/book_library/library.html:36
 #: book_library/templates/book_library/welcome_content.html:51
 #: book_library/templates/book_library/welcome_content.html:93
-#: book_library/views.py:50 book_library/views.py:380
+#: book_library/views.py:51 book_library/views.py:398
 #: templates/partials/sidebar.html:19
 msgid "Каталог"
 msgstr "Catalog"
@@ -884,51 +918,51 @@ msgid "Пошук по каталогу…"
 msgstr "Search the catalog…"
 
 #: book_library/templates/book_library/catalog.html:11
-#: book_library/templates/book_library/library.html:51
+#: book_library/templates/book_library/library.html:52
 #, python-format
 msgid "Знайдено за «%(query)s»: %(result_count)s"
 msgstr "Results for “%(query)s”: %(result_count)s"
 
-#: book_library/templates/book_library/catalog.html:18
+#: book_library/templates/book_library/catalog.html:19
 #: book_library/templates/book_library/folder_add_books.html:48
-#: book_library/templates/book_library/library.html:66
+#: book_library/templates/book_library/library.html:67
 msgid "Нічого не знайдено"
 msgstr "Nothing found"
 
-#: book_library/templates/book_library/catalog.html:18
-#: book_library/templates/book_library/library.html:66
+#: book_library/templates/book_library/catalog.html:19
+#: book_library/templates/book_library/library.html:67
 msgid "Спробуйте іншу назву або скиньте пошук."
 msgstr "Try another title or reset the search."
 
-#: book_library/templates/book_library/catalog.html:18
+#: book_library/templates/book_library/catalog.html:19
 #: book_library/templates/book_library/folder_add_books.html:48
-#: book_library/templates/book_library/library.html:66
-#: templates/partials/search_form.html:17
+#: book_library/templates/book_library/library.html:67
+#: templates/partials/search_form.html:19
 msgid "Скинути пошук"
 msgstr "Reset search"
 
-#: book_library/templates/book_library/catalog.html:25
+#: book_library/templates/book_library/catalog.html:26
 msgid "Каталог порожній"
 msgstr "The catalog is empty"
 
-#: book_library/templates/book_library/catalog.html:25
+#: book_library/templates/book_library/catalog.html:26
 msgid "Адміністратор ще не відкрив жодної теки для всіх."
 msgstr "The administrator has not opened any folder to everyone yet."
 
 #: book_library/templates/book_library/favorites.html:4
-#: book_library/views.py:245 templates/partials/sidebar.html:13
+#: book_library/views.py:249 templates/partials/sidebar.html:13
 msgid "Обране"
 msgstr "Favorites"
 
-#: book_library/templates/book_library/favorites.html:14
+#: book_library/templates/book_library/favorites.html:15
 msgid "Тут поки порожньо"
 msgstr "Nothing here yet"
 
-#: book_library/templates/book_library/favorites.html:14
+#: book_library/templates/book_library/favorites.html:15
 msgid "Позначте книгу зірочкою, щоб вона з'явилась тут."
 msgstr "Star a book to see it here."
 
-#: book_library/templates/book_library/favorites.html:14
+#: book_library/templates/book_library/favorites.html:15
 #: book_library/templates/book_library/home.html:17
 #: book_library/templates/book_library/home.html:41
 #: book_library/templates/book_library/recent.html:14
@@ -946,9 +980,9 @@ msgstr "To folder"
 #: book_library/templates/book_library/folder_add_books.html:13
 #: book_library/templates/book_library/home.html:18
 #: book_library/templates/book_library/library.html:33
-#: book_library/templates/book_library/library.html:144
+#: book_library/templates/book_library/library.html:145
 #: book_library/templates/book_library/welcome_content.html:23
-#: book_library/views.py:672
+#: book_library/views.py:690
 msgid "Завантажити PDF"
 msgstr "Upload PDF"
 
@@ -1011,7 +1045,7 @@ msgid "Що вміє PDF+"
 msgstr "What PDF+ can do"
 
 #: book_library/templates/book_library/library.html:16
-#: book_library/views.py:149
+#: book_library/views.py:150
 msgid "За посиланням"
 msgstr "Via link"
 
@@ -1025,13 +1059,13 @@ msgid "Дії з текою"
 msgstr "Folder actions"
 
 #: book_library/templates/book_library/library.html:25
-#: book_library/templates/book_library/library.html:142
-#: book_library/views.py:468
+#: book_library/templates/book_library/library.html:143
+#: book_library/views.py:486
 msgid "Додати книги"
 msgstr "Add books"
 
 #: book_library/templates/book_library/library.html:26
-#: book_library/views.py:406 book_library/views.py:407
+#: book_library/views.py:424 book_library/views.py:425
 msgid "Нова тека"
 msgstr "New folder"
 
@@ -1052,62 +1086,62 @@ msgstr "Shared folder"
 msgid "Пошук у цій теці та вкладених…,Пошук по всій бібліотеці…"
 msgstr "Search this folder and subfolders…,Search the whole library…"
 
-#: book_library/templates/book_library/library.html:54
-#: book_library/templates/book_library/library.html:70
+#: book_library/templates/book_library/library.html:55
+#: book_library/templates/book_library/library.html:71
 #: book_library/templates/book_library/shared_with_me.html:8
-#: book_library/views.py:79
+#: book_library/views.py:80
 msgid "Теки"
 msgstr "Folders"
 
-#: book_library/templates/book_library/library.html:60
-#: book_library/templates/book_library/library.html:77
-#: book_library/templates/book_library/library.html:126
+#: book_library/templates/book_library/library.html:61
+#: book_library/templates/book_library/library.html:78
+#: book_library/templates/book_library/library.html:127
 #: book_library/templates/book_library/shared_with_me.html:15
-#: book_library/views.py:80
+#: book_library/views.py:81
 msgid "Книги"
 msgstr "Books"
 
-#: book_library/templates/book_library/library.html:85
+#: book_library/templates/book_library/library.html:86
 msgid "Оновлено"
 msgstr "Updated"
 
-#: book_library/templates/book_library/library.html:86
+#: book_library/templates/book_library/library.html:87
 #: templates/partials/sidebar.html:57
 msgid "Доступ"
 msgstr "Access"
 
-#: book_library/templates/book_library/library.html:87
+#: book_library/templates/book_library/library.html:88
 #: sharing/templates/sharing/link_list.html:22
 msgid "Дії"
 msgstr "Actions"
 
-#: book_library/templates/book_library/library.html:135
+#: book_library/templates/book_library/library.html:136
 msgid "Завантаж PDF у цю теку — натисни «Додати підручник»"
 msgstr "Upload a PDF to this folder — click “Add textbook”"
 
-#: book_library/templates/book_library/library.html:142
-#: book_library/templates/book_library/library.html:147
-#: book_library/templates/book_library/library.html:149
+#: book_library/templates/book_library/library.html:143
+#: book_library/templates/book_library/library.html:148
+#: book_library/templates/book_library/library.html:150
 msgid "Тека порожня"
 msgstr "The folder is empty"
 
-#: book_library/templates/book_library/library.html:142
+#: book_library/templates/book_library/library.html:143
 msgid "Покладіть сюди книги з бібліотеки або завантажте новий PDF."
 msgstr "Put books from your library here or upload a new PDF."
 
-#: book_library/templates/book_library/library.html:144
+#: book_library/templates/book_library/library.html:145
 msgid "Тут порожньо"
 msgstr "Nothing here yet"
 
-#: book_library/templates/book_library/library.html:144
+#: book_library/templates/book_library/library.html:145
 msgid "Завантажте перший PDF або створіть теку, щоб упорядкувати матеріали."
 msgstr "Upload your first PDF or create a folder to organize your materials."
 
-#: book_library/templates/book_library/library.html:147
+#: book_library/templates/book_library/library.html:148
 msgid "Адміністратор ще нічого сюди не поклав."
 msgstr "The administrator has not put anything here yet."
 
-#: book_library/templates/book_library/library.html:149
+#: book_library/templates/book_library/library.html:150
 msgid "Власник ще нічого сюди не поклав."
 msgstr "The owner has not put anything here yet."
 
@@ -1120,15 +1154,15 @@ msgid "Книги, які ви почнете читати, з'являться 
 msgstr "Books you start reading will appear here."
 
 #: book_library/templates/book_library/shared_with_me.html:4
-#: book_library/views.py:353 templates/partials/sidebar.html:16
+#: book_library/views.py:367 templates/partials/sidebar.html:16
 msgid "Поділилися зі мною"
 msgstr "Shared with me"
 
-#: book_library/templates/book_library/shared_with_me.html:22
+#: book_library/templates/book_library/shared_with_me.html:23
 msgid "Вам ще нічого не надали"
 msgstr "Nothing has been shared with you yet"
 
-#: book_library/templates/book_library/shared_with_me.html:22
+#: book_library/templates/book_library/shared_with_me.html:23
 msgid ""
 "Матеріали, до яких вас допустять через групу або посилання, з'являться тут."
 msgstr "Materials shared with you through a group or a link will appear here."
@@ -1370,148 +1404,148 @@ msgstr "Upload your first book"
 msgid "Створити акаунт"
 msgstr "Create account"
 
-#: book_library/views.py:78
+#: book_library/views.py:79
 msgid "Усюди"
 msgstr "Everywhere"
 
-#: book_library/views.py:147
+#: book_library/views.py:148
 #, python-format
 msgid "Група %(name)s"
 msgstr "Group %(name)s"
 
-#: book_library/views.py:151
+#: book_library/views.py:152
 msgid "Приватно"
 msgstr "Private"
 
-#: book_library/views.py:157
+#: book_library/views.py:158
 #, python-format
 msgid "група %(name)s"
 msgstr "group %(name)s"
 
-#: book_library/views.py:159
+#: book_library/views.py:160
 msgid "за посиланням"
 msgstr "via link"
 
-#: book_library/views.py:160
+#: book_library/views.py:161
 msgid "приватно"
 msgstr "private"
 
-#: book_library/views.py:170
+#: book_library/views.py:171
 #, python-format
 msgid "Підручників: %(count)d"
 msgstr "Textbooks: %(count)d"
 
-#: book_library/views.py:191
+#: book_library/views.py:192
 #, python-format
 msgid "доступ: %(access)s"
 msgstr "access: %(access)s"
 
-#: book_library/views.py:215
+#: book_library/views.py:216
 msgid "Книги, які ви відкривали останніми"
 msgstr "Books you opened most recently"
 
-#: book_library/views.py:246
+#: book_library/views.py:250
 msgid "Книги, позначені зірочкою"
 msgstr "Books you starred"
 
-#: book_library/views.py:306
+#: book_library/views.py:311
 #, python-format
 msgid "Підручників: %(books)d · нотаток: %(notes)d"
 msgstr "Textbooks: %(books)d · notes: %(notes)d"
 
-#: book_library/views.py:381
+#: book_library/views.py:399
 msgid "Матеріали, доступні всім користувачам"
 msgstr "Materials available to all users"
 
-#: book_library/views.py:398
+#: book_library/views.py:416
 msgid "Теку створено."
 msgstr "Folder created."
 
-#: book_library/views.py:420
+#: book_library/views.py:438
 msgid "Теку оновлено."
 msgstr "Folder updated."
 
-#: book_library/views.py:428
+#: book_library/views.py:446
 msgid "Редагування теки"
 msgstr "Edit folder"
 
-#: book_library/views.py:429
+#: book_library/views.py:447
 #, python-format
 msgid "Тека «%(name)s»"
 msgstr "Folder “%(name)s”"
 
-#: book_library/views.py:441
+#: book_library/views.py:459
 msgid "Теку видалено."
 msgstr "Folder deleted."
 
-#: book_library/views.py:469
+#: book_library/views.py:487
 #, python-format
 msgid "Додати книги до «%(name)s»"
 msgstr "Add books to “%(name)s”"
 
-#: book_library/views.py:607
+#: book_library/views.py:625
 msgid "тіло запиту не є коректним JSON"
 msgstr "the request body is not valid JSON"
 
-#: book_library/views.py:629
+#: book_library/views.py:647
 #, python-format
 msgid "«%(title)s» додано до обраного."
 msgstr "“%(title)s” added to favorites."
 
-#: book_library/views.py:631
+#: book_library/views.py:649
 #, python-format
 msgid "«%(title)s» прибрано з обраного."
 msgstr "“%(title)s” removed from favorites."
 
-#: book_library/views.py:642
+#: book_library/views.py:660
 msgid "Книги нема в каталозі."
 msgstr "This book is not in the catalog."
 
-#: book_library/views.py:645
+#: book_library/views.py:663
 #, python-format
 msgid "«%(title)s» додано до вашої бібліотеки."
 msgstr "“%(title)s” added to your library."
 
-#: book_library/views.py:647
+#: book_library/views.py:665
 #, python-format
 msgid "«%(title)s» уже є у вашій бібліотеці."
 msgstr "“%(title)s” is already in your library."
 
-#: book_library/views.py:663
+#: book_library/views.py:681
 #, python-format
 msgid "«%(title)s» завантажено: %(pages)s с."
 msgstr "“%(title)s” uploaded: %(pages)s p."
 
-#: book_library/views.py:671
+#: book_library/views.py:689
 msgid "Завантаження PDF"
 msgstr "Upload PDF"
 
-#: book_library/views.py:673
+#: book_library/views.py:691
 msgid "Приймаються файли у форматі PDF."
 msgstr "PDF files are accepted."
 
-#: book_library/views.py:686
+#: book_library/views.py:704
 msgid "Книгу оновлено."
 msgstr "Book updated."
 
-#: book_library/views.py:694
+#: book_library/views.py:712
 msgid "Редагування книги"
 msgstr "Edit book"
 
-#: book_library/views.py:707
+#: book_library/views.py:725
 msgid "Книгу видалено."
 msgstr "Book deleted."
 
-#: book_library/views.py:722
+#: book_library/views.py:740
 msgid "Некоректна тека."
 msgstr "Invalid folder."
 
-#: book_library/views.py:729
+#: book_library/views.py:747
 #, python-format
 msgid "«%(title)s» перенесено до теки «%(folder)s»."
 msgstr "“%(title)s” moved to folder “%(folder)s”."
 
-#: book_library/views.py:732
+#: book_library/views.py:750
 #, python-format
 msgid "«%(title)s» прибрано з теки."
 msgstr "“%(title)s” removed from its folder."
@@ -1795,7 +1829,7 @@ msgstr "Join group"
 msgid "Щоб приєднатися, увійдіть або створіть акаунт."
 msgstr "Log in or create an account to join."
 
-#: sharing/templates/sharing/group_join.html:36 users/forms.py:36
+#: sharing/templates/sharing/group_join.html:36 users/forms.py:39
 #: users/templates/users/login.html:26
 msgid "Зареєструватися"
 msgstr "Sign up"
@@ -2058,7 +2092,7 @@ msgstr "Menu"
 msgid "Пошук підручників і тек"
 msgstr "Search textbooks and folders"
 
-#: templates/nav.html:22 templates/partials/search_form.html:6
+#: templates/nav.html:22 templates/partials/search_form.html:8
 msgid "Пошук"
 msgstr "Search"
 
@@ -2164,10 +2198,6 @@ msgstr "Sign in with Google"
 msgid "Продовжити з Google"
 msgstr "Continue with Google"
 
-#: templates/partials/messages.html:7
-msgid "Закрити"
-msgstr "Close"
-
 #: templates/partials/move_modal.html:14
 msgid "корінь бібліотеки"
 msgstr "library root"
@@ -2185,15 +2215,16 @@ msgstr "Dark theme"
 msgid "Мова інтерфейсу"
 msgstr "Interface language"
 
-#: templates/partials/search_form.html:6
+#: templates/partials/search_form.html:8
 msgid "Пошук за назвою…"
 msgstr "Search by title…"
 
-#: templates/partials/search_form.html:9
+#: templates/partials/search_form.html:11
 msgid "Де шукати"
 msgstr "Where to search"
 
-#: templates/partials/search_form.html:21
+#: templates/partials/search_form.html:23
+#: templates/partials/search_form.html:25
 msgid "Знайти"
 msgstr "Search"
 
@@ -2217,6 +2248,14 @@ msgstr "All groups"
 #: users/templates/users/profile.html:4
 msgid "Профіль"
 msgstr "Profile"
+
+#: templates/partials/sort_form.html:9
+msgid "Сортування"
+msgstr "Sort"
+
+#: templates/partials/sort_form.html:17
+msgid "Застосувати"
+msgstr "Apply"
 
 #: templates/partials/user_menu.html:4
 msgid "Меню акаунта"
@@ -2242,15 +2281,15 @@ msgstr "Log out"
 msgid "На цю адресу зіставляється акаунт при вході через Google."
 msgstr "Google sign-in matches your account by this address."
 
-#: users/forms.py:86
+#: users/forms.py:91
 msgid "Надіслати посилання"
 msgstr "Send link"
 
-#: users/forms.py:99
+#: users/forms.py:104
 msgid "Зберегти пароль"
 msgstr "Save password"
 
-#: users/forms.py:118 users/templates/users/profile.html:17
+#: users/forms.py:123 users/templates/users/profile.html:18
 msgid "Змінити пароль"
 msgstr "Change password"
 
@@ -2389,37 +2428,37 @@ msgstr ""
 "Signed up with Google? No need to reset your password — <a "
 "href=\"%(google_url)s\">log in with Google</a>."
 
-#: users/templates/users/profile.html:24
+#: users/templates/users/profile.html:25
 msgid "Ім'я"
 msgstr "Name"
 
-#: users/templates/users/profile.html:30
+#: users/templates/users/profile.html:31
 msgid "Зареєстровано"
 msgstr "Joined"
 
-#: users/templates/users/profile.html:38
+#: users/templates/users/profile.html:39
 msgid "Видалення акаунта"
 msgstr "Delete account"
 
-#: users/templates/users/profile.html:40
+#: users/templates/users/profile.html:41
 msgid "Разом з акаунтом безповоротно видаляються ваші теки, книги та анотації."
 msgstr ""
 "Your folders, books and annotations are permanently deleted together with "
 "the account."
 
-#: users/templates/users/profile.html:44
+#: users/templates/users/profile.html:45
 msgid "Видалити акаунт"
 msgstr "Delete account"
 
-#: users/templates/users/profile.html:55
+#: users/templates/users/profile.html:56
 msgid "Видалити акаунт?"
 msgstr "Delete account?"
 
-#: users/templates/users/profile.html:59
+#: users/templates/users/profile.html:60
 msgid "Дію не можна скасувати. Усі ваші дані буде видалено назавжди."
 msgstr "This cannot be undone. All your data will be deleted forever."
 
-#: users/templates/users/profile.html:65
+#: users/templates/users/profile.html:66
 msgid "Видалити назавжди"
 msgstr "Delete forever"
 

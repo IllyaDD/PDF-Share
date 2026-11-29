@@ -1,5 +1,6 @@
 {% load i18n static %}
 <form method="get" class="search-form mb-4" role="search">
+  {% if book_sort %}<input type="hidden" name="sort" value="{{ book_sort }}">{% endif %}
   <div class="input-group">
     {# На телефоні іконку ховаємо, а «Знайти» стає іконкою — інакше полю лишається кілька символів. #}
     <span class="input-group-text bg-body search-form-icon"><i class="bi bi-search"></i></span>

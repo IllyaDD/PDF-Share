@@ -45,6 +45,7 @@
   {% endif %}
 
   {% include "partials/search_form.html" with placeholder=folder|yesno:_("Пошук у цій теці та вкладених…,Пошук по всій бібліотеці…") %}
+  {% if books|length > 1 %}{% include "partials/sort_form.html" %}{% endif %}
 
   {% if query %}
     <h2 class="section-title">
