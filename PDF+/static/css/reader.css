@@ -2,8 +2,10 @@
    Читалка.
    ========================================================================== */
 
+/* dvh — без панелі адреси мобільного браузера: зі 100vh пейджер унизу ховався під нею. */
 .reader-shell {
   height: 100vh;
+  height: 100dvh;
   background: var(--app-page-bg);
 }
 
@@ -196,9 +198,37 @@
   border-left: 1px solid var(--app-divider);
 }
 
+/* Нижче lg — нижній лист поверх сторінки. Колонкою поруч панель забирала половину
+   ширини: і PDF, і нотатки ставали вузькими, текст карток вилазив за край. Лист не
+   змінює ширину в'юера, тож reflow не потрібен. z-index — нижче за .floating-panel. */
 @media (max-width: 991.98px) {
   .reader-side {
-    width: 100%;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1045;
+    width: auto;
+    height: 70vh;
+    height: 70dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-left: 0;
+    border-top: 1px solid var(--app-divider);
+    border-radius: 1.25rem 1.25rem 0 0;
+    box-shadow: 0 -.5rem 1.5rem rgba(0, 0, 0, .25);
+    overscroll-behavior: contain;
+  }
+
+  /* Заголовок із «Закрити» лишається на місці, поки гортаєш нотатки. */
+  .reader-side-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--app-surface);
+  }
+
+  .pdf-page {
+    margin: .75rem auto;
   }
 }
 

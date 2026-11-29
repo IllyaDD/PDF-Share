@@ -8,15 +8,17 @@
   <div class="col-12 col-lg-7">
     <div class="card shadow-sm">
       <div class="card-body p-4">
-        <div class="d-flex justify-content-between align-items-start mb-4">
-          <div>
-            <h1 class="h4 mb-1">{{ user.username }}</h1>
+        {# flex-wrap: на вузькому екрані кнопки переходять під ім'я, а не за край картки;
+           text-break — довгий нік без пробілів переноситься. #}
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+          <div class="min-w-0">
+            <h1 class="h4 mb-1 text-break">{{ user.username }}</h1>
           </div>
-          <div class="d-flex gap-2">
+          <div class="d-flex flex-wrap gap-2">
             {% if user.has_usable_password %}
-              <a href="{% url 'accounts:password_change' %}" class="btn btn-outline-secondary btn-sm">{% translate "Змінити пароль" %}</a>
+              <a href="{% url 'accounts:password_change' %}" class="btn btn-outline-secondary btn-sm text-nowrap">{% translate "Змінити пароль" %}</a>
             {% endif %}
-            <a href="{% url 'accounts:edit_profile' %}" class="btn btn-outline-primary btn-sm">{% translate "Редагувати" %}</a>
+            <a href="{% url 'accounts:edit_profile' %}" class="btn btn-outline-primary btn-sm text-nowrap">{% translate "Редагувати" %}</a>
           </div>
         </div>
 

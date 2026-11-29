@@ -42,10 +42,15 @@
     }
   };
 
-  const setScale = (value) => {
+  // Лише відображення масштабу — для reader:fitted, де масштаб уже застосував модуль.
+  const showScale = (value) => {
     scale = Math.min(Math.max(value, 0.5), 3);
     viewer.dataset.scale = scale.toFixed(2);
     zoomLabel.textContent = `${Math.round(scale * 100)} %`;
+  };
+
+  const setScale = (value) => {
+    showScale(value);
     viewer.dispatchEvent(new CustomEvent('reader:scale', { detail: { scale } }));
   };
 
@@ -90,8 +95,31 @@
     panel.classList.toggle(wide.matches ? 'is-collapsed' : 'is-open');
     syncToggle();
   });
+  // Нижче lg панель — лист поверх сторінки: закривається хрестиком, Escape і тапом по
+  // нотатці (інакше лист закриває саме виділення, до якого щойно перейшли).
+  const closeSheet = () => {
+    if (!wide.matches && panel.classList.contains('is-open')) {
+      panel.classList.remove('is-open');
+      syncToggle();
+    }
+  };
+  panel.querySelector('[data-reader-close-panel]')?.addEventListener('click', closeSheet);
+  panel.addEventListener('click', (event) => {
+    if (event.target.closest('.note-card')) {
+      closeSheet();
+    }
+  });
+  // Цей обробник спрацьовує раніше за reader.js: відкритий попап чи палітру Escape
+  // закриває першим, а лист — наступним натисканням.
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !document.querySelector('.floating-panel:not([hidden])')) {
+      closeSheet();
+    }
+  });
   wide.addEventListener('change', syncToggle);
   syncToggle();
+  // Модуль сам підігнав сторінку під ширину екрана — лише оновлюємо підпис і крок зуму.
+  viewer.addEventListener('reader:fitted', (event) => showScale(event.detail.scale));
   // Поки користувач набирає номер, прокрутка не перезаписує поле.
   viewer.addEventListener('reader:current', (event) => showPage(event.detail.page));
 
