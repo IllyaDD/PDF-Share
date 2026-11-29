@@ -26,6 +26,9 @@ class RegistrationForm(UserCreationForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # Вбудована підказка Django («150 символів або менше…») лише захаращує форму;
+        # про недозволені символи й довжину скаже помилка валідатора.
+        self.fields["username"].help_text = ""
         self.helper = FormHelper()
         self.helper.form_method = "post"
         self.helper.layout = Layout(
