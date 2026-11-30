@@ -13,7 +13,7 @@
 
   {% if shared_books %}
     <h2 class="section-title">{% translate "Книги" %}</h2>
-    {% if shared_books|length > 1 %}{% include "partials/sort_form.html" %}{% endif %}
+    {% include "partials/sort_form.html" %}
     <div class="book-grid">
       {% for book in shared_books %}{% include "partials/book_card.html" %}{% endfor %}
     </div>

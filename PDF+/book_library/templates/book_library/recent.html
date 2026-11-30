@@ -5,6 +5,7 @@
 
 {% block content %}
   {% if progress_list %}
+    {% include "partials/sort_form.html" %}
     <div class="book-grid">
       {% for progress in progress_list %}
         {% include "partials/book_card.html" with book=progress.book progress=progress %}

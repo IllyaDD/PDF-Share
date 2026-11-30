@@ -1,4 +1,4 @@
-"""Сортування списків книг (?sort=) — спільне для бібліотеки, тек, пошуку, обраного й «Поділилися».
+"""Сортування списків книг (?sort=) — бібліотека, теки, пошук, «Нещодавні», обране, «Поділилися».
 
 Сортуємо в Python, а не order_by(): база може бути з локаллю C, де «Є», «І», «Ї» йдуть
 перед «А», а великі літери — перед малими. Списки й так уже матеріалізовані (пошук,
@@ -27,10 +27,26 @@ _RANK = {letter: index for index, letter in enumerate(_UKRAINIAN)}
 _IGNORED = {"'", "’", "ʼ"}
 
 
+# Вибір запам'ятовується в сесії й діє на всіх списках, доки його не змінять.
+SESSION_KEY = "book_sort"
+
+
 def requested_sort(request):
-    """Значення ?sort= або "" — невідоме значення не ламає сторінку."""
-    value = request.GET.get("sort", "")
-    return value if value in dict(BOOK_SORTS) else ""
+    """Порядок для списку: явний ?sort= (і запам'ятати) або збережений у сесії.
+
+    «За замовчуванням» (порожній ?sort=) забуває вибір. Невідоме значення ігнорується —
+    діє збережене.
+    """
+    sorts = dict(BOOK_SORTS)
+    value = request.GET.get("sort")
+    if value in sorts:
+        if value:
+            request.session[SESSION_KEY] = value
+        else:
+            request.session.pop(SESSION_KEY, None)
+        return value
+    stored = request.session.get(SESSION_KEY, "")
+    return stored if stored in sorts else ""
 
 
 def title_key(title):
