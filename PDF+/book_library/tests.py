@@ -2115,3 +2115,47 @@ class BookSortTests(TestCase):
             set_favorite(self.user, book, True)
         response = self.client.get(reverse("book_library:favorites"), {"sort": "title"})
         self.assertEqual(self.titles(response), ["Абетка", "Ґудзик", "історія", "Їжак"])
+
+    def test_choice_remembered_across_pages(self):
+        self.client.get(self.url, {"sort": "-title"})
+        # Без ?sort= інша сторінка бере збережений вибір.
+        response = self.client.get(reverse("book_library:library"))
+        self.assertEqual(response.context["book_sort"], "-title")
+        response = self.client.get(self.url)
+        self.assertEqual(self.titles(response), ["Їжак", "історія", "Ґудзик", "Абетка"])
+
+    def test_default_choice_forgets_saved_sort(self):
+        self.client.get(self.url, {"sort": "pages"})
+        self.client.get(self.url, {"sort": ""})
+        response = self.client.get(self.url)
+        self.assertEqual(response.context["book_sort"], "")
+
+    def test_unknown_sort_keeps_saved_choice(self):
+        self.client.get(self.url, {"sort": "pages"})
+        response = self.client.get(self.url, {"sort": "hack"})
+        self.assertEqual(response.context["book_sort"], "pages")
+
+    def test_recent_page_sorted(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from .progress import record_progress
+
+        now = timezone.now()
+        for hours, title in enumerate(["Абетка", "Їжак", "Ґудзик"]):
+            record_progress(self.user, self.books[title], 1, now - timedelta(hours=hours))
+        recent = reverse("book_library:recent")
+
+        response = self.client.get(recent)
+        default = [progress.book.title for progress in response.context["progress_list"]]
+        self.assertEqual(default, ["Абетка", "Їжак", "Ґудзик"])
+
+        response = self.client.get(recent, {"sort": "-title"})
+        titles = [progress.book.title for progress in response.context["progress_list"]]
+        self.assertEqual(titles, ["Їжак", "Ґудзик", "Абетка"])
+        self.assertContains(response, 'name="sort"')
+
+    def test_sort_form_on_library_root_when_books_only_in_folders(self):
+        response = self.client.get(reverse("book_library:library"))
+        self.assertContains(response, "data-sort-form")

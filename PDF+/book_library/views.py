@@ -207,11 +207,25 @@ def recent_view(request):
 
     visible_progress() звужує за visible_books(): книга, до якої доступ відкликали, зникає.
     """
+    progress_list = list(_recent_progress(request)[:RECENT_LIMIT])
+    sort = requested_sort(request)
+    # «За замовчуванням» тут — уже за read_at; інакше розставляємо записи прогресу
+    # в тому порядку, який sort_books() дав їхнім книгам.
+    if sort:
+        order = {
+            book.pk: index
+            for index, book in enumerate(
+                sort_books([progress.book for progress in progress_list], sort, request.user)
+            )
+        }
+        progress_list.sort(key=lambda progress: order[progress.book_id])
     return render(
         request,
         "book_library/recent.html",
         {
-            "progress_list": _recent_progress(request)[:RECENT_LIMIT],
+            "progress_list": progress_list,
+            "book_sort": sort,
+            "book_sorts": BOOK_SORTS,
             "page_title": _("Нещодавні"),
             "page_subtitle": _("Книги, які ви відкривали останніми"),
             "library_url": reverse("book_library:library"),
