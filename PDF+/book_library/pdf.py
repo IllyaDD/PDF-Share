@@ -1,4 +1,5 @@
 import logging
+import threading
 from dataclasses import dataclass
 
 import pymupdf
@@ -15,6 +16,18 @@ COVER_WIDTH = 480
 COVER_JPEG_QUALITY = 80
 
 TEXT_PROBE_PAGES = 8
+
+# PyMuPDF не потокобезпечний: два потоки в одному процесі можуть зіпсувати стан MuPDF
+# або повалити процес. З gunicorn gthread кілька заливок обслуговує один процес, тож уся
+# робота з pymupdf у web іде під цим замком. Між процесами (sync-воркери, render_covers)
+# він не потрібен — у кожного свій MuPDF. render_cover() сам замка не бере: новий виклик
+# з web-коду мусить іти через inspect_pdf() або взяти PYMUPDF_LOCK.
+PYMUPDF_LOCK = threading.Lock()
+
+# Скільки заливка чекає на замок. Під gthread --timeout gunicorn не перериває потік, що
+# завис у MuPDF на патологічному PDF; без межі кожна наступна заливка в цей процес
+# назавжди займала б ще один потік, аж поки воркер не перестане відповідати взагалі.
+PYMUPDF_LOCK_TIMEOUT = 60
 
 
 @dataclass(frozen=True)
@@ -58,6 +71,17 @@ def inspect_pdf(uploaded):
             _("Це не PDF. Перевірте файл — саме розширення .pdf нічого не гарантує.")
         )
 
+    if not PYMUPDF_LOCK.acquire(timeout=PYMUPDF_LOCK_TIMEOUT):
+        raise ValidationError(
+            _("Сервер зайнятий обробкою іншого PDF. Спробуйте ще раз за хвилину.")
+        )
+    try:
+        return _inspect_document(data, uploaded.name)
+    finally:
+        PYMUPDF_LOCK.release()
+
+
+def _inspect_document(data, name):
     try:
         document = pymupdf.open(stream=data, filetype="pdf")
     except Exception:
@@ -72,7 +96,7 @@ def inspect_pdf(uploaded):
         try:
             cover = render_cover(document)
         except Exception:
-            logger.exception("Не вдалося відрендерити обкладинку для %s", uploaded.name)
+            logger.exception("Не вдалося відрендерити обкладинку для %s", name)
             cover = b""
 
         return PdfInfo(
