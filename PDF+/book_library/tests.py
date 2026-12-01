@@ -681,6 +681,91 @@ class InspectPdfTests(TestCase):
             self._inspect(make_pdf())
 
 
+class PymupdfLockTests(TestCase):
+    """PyMuPDF не потокобезпечний: під gunicorn gthread дві заливки в одному процесі
+    не мають торкатися його одночасно."""
+
+    def test_open_and_cover_render_run_under_lock(self):
+        from unittest.mock import patch
+
+        from . import pdf
+
+        seen = {}
+        real_open = pdf.pymupdf.open
+        real_render = pdf.render_cover
+
+        def spy_open(*args, **kwargs):
+            seen["open"] = pdf.PYMUPDF_LOCK.locked()
+            return real_open(*args, **kwargs)
+
+        def spy_render(document):
+            seen["render"] = pdf.PYMUPDF_LOCK.locked()
+            return real_render(document)
+
+        with (
+            patch.object(pdf.pymupdf, "open", side_effect=spy_open),
+            patch.object(pdf, "render_cover", side_effect=spy_render),
+        ):
+            pdf.inspect_pdf(make_pdf())
+
+        self.assertEqual(seen, {"open": True, "render": True})
+        self.assertFalse(pdf.PYMUPDF_LOCK.locked())
+
+    def test_lock_released_after_rejection(self):
+        from django.core.exceptions import ValidationError
+
+        from . import pdf
+
+        broken = build_pdf_bytes(3)[:40]
+        with self.assertRaises(ValidationError):
+            pdf.inspect_pdf(SimpleUploadedFile("x.pdf", broken, "application/pdf"))
+        self.assertFalse(pdf.PYMUPDF_LOCK.locked())
+
+    def _call_while_locked(self, uploaded):
+        """inspect_pdf в окремому потоці, поки замок у тесті: регресія впаде, а не повисне."""
+        import threading
+
+        from . import pdf
+
+        outcome = {}
+
+        def target():
+            try:
+                outcome["result"] = pdf.inspect_pdf(uploaded)
+            except Exception as error:
+                outcome["error"] = error
+
+        with pdf.PYMUPDF_LOCK:
+            thread = threading.Thread(target=target)
+            thread.start()
+            thread.join(timeout=5)
+        thread.join(timeout=5)
+        self.assertFalse(thread.is_alive(), "inspect_pdf повис на замку")
+        return outcome
+
+    def test_size_and_signature_checks_do_not_take_lock(self):
+        from django.core.exceptions import ValidationError
+
+        outcome = self._call_while_locked(
+            SimpleUploadedFile("x.pdf", b"ne pdf", "application/pdf")
+        )
+        self.assertIsInstance(outcome.get("error"), ValidationError)
+        self.assertIn("Це не PDF", str(outcome["error"]))
+
+    def test_busy_lock_rejects_upload_after_timeout(self):
+        from unittest.mock import patch
+
+        from django.core.exceptions import ValidationError
+
+        from . import pdf
+
+        with patch.object(pdf, "PYMUPDF_LOCK_TIMEOUT", 0.05):
+            outcome = self._call_while_locked(make_pdf())
+        self.assertIsInstance(outcome.get("error"), ValidationError)
+        self.assertIn("зайнятий", str(outcome["error"]))
+        self.assertFalse(pdf.PYMUPDF_LOCK.locked())
+
+
 @override_settings(MEDIA_ROOT=TEST_MEDIA_ROOT, STORAGES=FILESYSTEM_STORAGES)
 class BookAdminFormTests(TestCase):
 

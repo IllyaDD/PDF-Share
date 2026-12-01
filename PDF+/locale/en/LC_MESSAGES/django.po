@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PDF+\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 23:15+0200\n"
+"POT-Creation-Date: 2026-12-01 18:46+0200\n"
 "PO-Revision-Date: 2026-10-12 00:00+0000\n"
 "Last-Translator: IllyaDD\n"
 "Language-Team: English\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: annotations/api.py:61 annotations/validators.py:129
-#: annotations/validators.py:144 book_library/views.py:622
+#: annotations/validators.py:144 book_library/views.py:636
 msgid "очікується JSON-об'єкт"
 msgstr "a JSON object is expected"
 
@@ -266,7 +266,7 @@ msgstr "these fields cannot be changed: %(fields)s"
 msgid "нема що оновлювати"
 msgstr "nothing to update"
 
-#: annotations/views.py:62 book_library/views.py:53 book_library/views.py:335
+#: annotations/views.py:62 book_library/views.py:53 book_library/views.py:349
 msgid "Бібліотека"
 msgstr "Library"
 
@@ -389,27 +389,32 @@ msgstr "Catalog book this copy was made from."
 msgid "Коли читач був на цій сторінці; за ним вирішується, чия позиція новіша."
 msgstr "When the reader was on this page; decides which position is newer."
 
-#: book_library/pdf.py:47
+#: book_library/pdf.py:60
 #, python-format
 msgid "Файл завеликий: %(size)s. Максимум — %(max)s."
 msgstr "The file is too large: %(size)s. Maximum is %(max)s."
 
-#: book_library/pdf.py:58
+#: book_library/pdf.py:71
 msgid "Це не PDF. Перевірте файл — саме розширення .pdf нічого не гарантує."
 msgstr ""
 "This is not a PDF. Check the file — a .pdf extension alone guarantees "
 "nothing."
 
-#: book_library/pdf.py:64
+#: book_library/pdf.py:76
+msgid "Сервер зайнятий обробкою іншого PDF. Спробуйте ще раз за хвилину."
+msgstr ""
+"The server is busy processing another PDF. Please try again in a minute."
+
+#: book_library/pdf.py:88
 msgid "Файл пошкоджений — не вдалося його розібрати."
 msgstr "The file is damaged and could not be parsed."
 
-#: book_library/pdf.py:68
+#: book_library/pdf.py:92
 msgid "PDF захищений паролем. Зніміть пароль і завантажте ще раз."
 msgstr ""
 "The PDF is password-protected. Remove the password and upload it again."
 
-#: book_library/pdf.py:70
+#: book_library/pdf.py:94
 msgid "У документі нема жодної сторінки."
 msgstr "The document has no pages."
 
@@ -729,7 +734,7 @@ msgstr "All textbooks"
 
 #: book_library/templates/book_library/book_reader.html:67
 #: book_library/templates/book_library/home.html:29
-#: book_library/templates/book_library/recent.html:4 book_library/views.py:215
+#: book_library/templates/book_library/recent.html:4 book_library/views.py:229
 #: templates/partials/sidebar.html:10
 msgid "Нещодавні"
 msgstr "Recent"
@@ -908,7 +913,7 @@ msgstr "Done"
 #: book_library/templates/book_library/library.html:36
 #: book_library/templates/book_library/welcome_content.html:51
 #: book_library/templates/book_library/welcome_content.html:93
-#: book_library/views.py:51 book_library/views.py:398
+#: book_library/views.py:51 book_library/views.py:412
 #: templates/partials/sidebar.html:19
 msgid "Каталог"
 msgstr "Catalog"
@@ -950,7 +955,7 @@ msgid "Адміністратор ще не відкрив жодної теки
 msgstr "The administrator has not opened any folder to everyone yet."
 
 #: book_library/templates/book_library/favorites.html:4
-#: book_library/views.py:249 templates/partials/sidebar.html:13
+#: book_library/views.py:263 templates/partials/sidebar.html:13
 msgid "Обране"
 msgstr "Favorites"
 
@@ -965,7 +970,7 @@ msgstr "Star a book to see it here."
 #: book_library/templates/book_library/favorites.html:15
 #: book_library/templates/book_library/home.html:17
 #: book_library/templates/book_library/home.html:41
-#: book_library/templates/book_library/recent.html:14
+#: book_library/templates/book_library/recent.html:15
 msgid "До бібліотеки"
 msgstr "Go to library"
 
@@ -982,7 +987,7 @@ msgstr "To folder"
 #: book_library/templates/book_library/library.html:33
 #: book_library/templates/book_library/library.html:145
 #: book_library/templates/book_library/welcome_content.html:23
-#: book_library/views.py:690
+#: book_library/views.py:704
 msgid "Завантажити PDF"
 msgstr "Upload PDF"
 
@@ -1060,12 +1065,12 @@ msgstr "Folder actions"
 
 #: book_library/templates/book_library/library.html:25
 #: book_library/templates/book_library/library.html:143
-#: book_library/views.py:486
+#: book_library/views.py:500
 msgid "Додати книги"
 msgstr "Add books"
 
 #: book_library/templates/book_library/library.html:26
-#: book_library/views.py:424 book_library/views.py:425
+#: book_library/views.py:438 book_library/views.py:439
 msgid "Нова тека"
 msgstr "New folder"
 
@@ -1145,16 +1150,16 @@ msgstr "The administrator has not put anything here yet."
 msgid "Власник ще нічого сюди не поклав."
 msgstr "The owner has not put anything here yet."
 
-#: book_library/templates/book_library/recent.html:14
+#: book_library/templates/book_library/recent.html:15
 msgid "Ще нічого не відкривали"
 msgstr "You haven't opened anything yet"
 
-#: book_library/templates/book_library/recent.html:14
+#: book_library/templates/book_library/recent.html:15
 msgid "Книги, які ви почнете читати, з'являться тут."
 msgstr "Books you start reading will appear here."
 
 #: book_library/templates/book_library/shared_with_me.html:4
-#: book_library/views.py:367 templates/partials/sidebar.html:16
+#: book_library/views.py:381 templates/partials/sidebar.html:16
 msgid "Поділилися зі мною"
 msgstr "Shared with me"
 
@@ -1440,112 +1445,112 @@ msgstr "Textbooks: %(count)d"
 msgid "доступ: %(access)s"
 msgstr "access: %(access)s"
 
-#: book_library/views.py:216
+#: book_library/views.py:230
 msgid "Книги, які ви відкривали останніми"
 msgstr "Books you opened most recently"
 
-#: book_library/views.py:250
+#: book_library/views.py:264
 msgid "Книги, позначені зірочкою"
 msgstr "Books you starred"
 
-#: book_library/views.py:311
+#: book_library/views.py:325
 #, python-format
 msgid "Підручників: %(books)d · нотаток: %(notes)d"
 msgstr "Textbooks: %(books)d · notes: %(notes)d"
 
-#: book_library/views.py:399
+#: book_library/views.py:413
 msgid "Матеріали, доступні всім користувачам"
 msgstr "Materials available to all users"
 
-#: book_library/views.py:416
+#: book_library/views.py:430
 msgid "Теку створено."
 msgstr "Folder created."
 
-#: book_library/views.py:438
+#: book_library/views.py:452
 msgid "Теку оновлено."
 msgstr "Folder updated."
 
-#: book_library/views.py:446
+#: book_library/views.py:460
 msgid "Редагування теки"
 msgstr "Edit folder"
 
-#: book_library/views.py:447
+#: book_library/views.py:461
 #, python-format
 msgid "Тека «%(name)s»"
 msgstr "Folder “%(name)s”"
 
-#: book_library/views.py:459
+#: book_library/views.py:473
 msgid "Теку видалено."
 msgstr "Folder deleted."
 
-#: book_library/views.py:487
+#: book_library/views.py:501
 #, python-format
 msgid "Додати книги до «%(name)s»"
 msgstr "Add books to “%(name)s”"
 
-#: book_library/views.py:625
+#: book_library/views.py:639
 msgid "тіло запиту не є коректним JSON"
 msgstr "the request body is not valid JSON"
 
-#: book_library/views.py:647
+#: book_library/views.py:661
 #, python-format
 msgid "«%(title)s» додано до обраного."
 msgstr "“%(title)s” added to favorites."
 
-#: book_library/views.py:649
+#: book_library/views.py:663
 #, python-format
 msgid "«%(title)s» прибрано з обраного."
 msgstr "“%(title)s” removed from favorites."
 
-#: book_library/views.py:660
+#: book_library/views.py:674
 msgid "Книги нема в каталозі."
 msgstr "This book is not in the catalog."
 
-#: book_library/views.py:663
+#: book_library/views.py:677
 #, python-format
 msgid "«%(title)s» додано до вашої бібліотеки."
 msgstr "“%(title)s” added to your library."
 
-#: book_library/views.py:665
+#: book_library/views.py:679
 #, python-format
 msgid "«%(title)s» уже є у вашій бібліотеці."
 msgstr "“%(title)s” is already in your library."
 
-#: book_library/views.py:681
+#: book_library/views.py:695
 #, python-format
 msgid "«%(title)s» завантажено: %(pages)s с."
 msgstr "“%(title)s” uploaded: %(pages)s p."
 
-#: book_library/views.py:689
+#: book_library/views.py:703
 msgid "Завантаження PDF"
 msgstr "Upload PDF"
 
-#: book_library/views.py:691
+#: book_library/views.py:705
 msgid "Приймаються файли у форматі PDF."
 msgstr "PDF files are accepted."
 
-#: book_library/views.py:704
+#: book_library/views.py:718
 msgid "Книгу оновлено."
 msgstr "Book updated."
 
-#: book_library/views.py:712
+#: book_library/views.py:726
 msgid "Редагування книги"
 msgstr "Edit book"
 
-#: book_library/views.py:725
+#: book_library/views.py:739
 msgid "Книгу видалено."
 msgstr "Book deleted."
 
-#: book_library/views.py:740
+#: book_library/views.py:754
 msgid "Некоректна тека."
 msgstr "Invalid folder."
 
-#: book_library/views.py:747
+#: book_library/views.py:761
 #, python-format
 msgid "«%(title)s» перенесено до теки «%(folder)s»."
 msgstr "“%(title)s” moved to folder “%(folder)s”."
 
-#: book_library/views.py:750
+#: book_library/views.py:764
 #, python-format
 msgid "«%(title)s» прибрано з теки."
 msgstr "“%(title)s” removed from its folder."
@@ -2520,9 +2525,6 @@ msgstr "Account deleted."
 
 #~ msgid "Обробка файлу…"
 #~ msgstr "Processing file…"
-
-#~ msgid "Сервер відхилив завантаження. Спробуйте ще раз."
-#~ msgstr "The server rejected the upload. Please try again."
 
 #~ msgid "Не вдалося завантажити файл. Перевірте зв'язок і спробуйте ще раз."
 #~ msgstr "Could not upload the file. Check your connection and try again."
