@@ -381,7 +381,7 @@ if (viewer) {
       const total = topicScoped().length;
       filterSummary.textContent = hiddenColors.size
         ? interpolate(gettext("%(shown)s з %(total)s"), { shown: visibleSorted().length, total }, true)
-        : interpolate(gettext("%(total)s міток"), { total }, true);
+        : interpolate(gettext("Міток: %(total)s"), { total }, true);
     }
     filterReset?.classList.toggle("d-none", hiddenColors.size === 0);
   }
@@ -418,7 +418,7 @@ if (viewer) {
     if (topicChips) {
       topicChips.replaceChildren(
         buildTopicChip("all", gettext("Усі"), activeTopic === "all"),
-        buildTopicChip("none", gettext("Без групи"), activeTopic === "none"),
+        buildTopicChip("none", gettext("Без теми"), activeTopic === "none"),
         ...sortedGroups().map((group) =>
           buildTopicChip(String(group.id), group.name, activeTopic === String(group.id)),
         ),
@@ -428,7 +428,7 @@ if (viewer) {
       const group = noteGroups.get(Number(activeTopic));
       topicHint.textContent = group
         ? interpolate(gettext("Нові виділення потрапляють у тему «%(name)s»."), { name: group.name }, true)
-        : gettext("Нові виділення потрапляють у «Без групи».");
+        : gettext("Нові виділення потрапляють у «Без теми».");
     }
   }
 
@@ -439,9 +439,9 @@ if (viewer) {
     }
     const current = annotation.group === null ? "none" : String(annotation.group);
     const add = buildTopicChip("new", gettext("+ Нова"), false);
-    add.classList.replace("btn-outline-secondary", "btn-outline-primary");
+    add.classList.replace("btn-outline-secondary", "btn-soft");
     popoverTopicChips.replaceChildren(
-      buildTopicChip("none", gettext("Без групи"), current === "none"),
+      buildTopicChip("none", gettext("Без теми"), current === "none"),
       ...sortedGroups().map((group) =>
         buildTopicChip(String(group.id), group.name, current === String(group.id)),
       ),

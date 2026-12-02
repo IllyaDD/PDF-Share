@@ -16,17 +16,17 @@
     </a>
   {% endif %}
   {% if is_owner %}
-    <a href="{% url 'book_library:book_edit' book.pk %}" class="btn btn-outline-secondary">{% translate "Редагувати" %}</a>
+    <a href="{% url 'book_library:book_edit' book.pk %}" class="btn btn-soft">{% translate "Редагувати" %}</a>
   {% endif %}
   {% if can_add_to_library %}
     {% if library_copy %}
-      <a href="{% url 'book_library:book_detail' library_copy.pk %}" class="btn btn-outline-secondary">
+      <a href="{% url 'book_library:book_detail' library_copy.pk %}" class="btn btn-soft">
         <i class="bi bi-check2 me-1"></i>{% translate "У моїй бібліотеці" %}
       </a>
     {% else %}
       <form method="post" action="{% url 'book_library:book_add_to_library' book.pk %}" class="d-inline">
         {% csrf_token %}
-        <button type="submit" class="btn btn-outline-primary">
+        <button type="submit" class="btn btn-soft">
           <i class="bi bi-journal-plus me-1"></i>{% translate "Додати у свою бібліотеку" %}
         </button>
       </form>
@@ -44,7 +44,7 @@
         <i class="bi bi-file-earmark-pdf display-1 text-danger opacity-75"></i>
       </div>
       <div class="card-body">
-        <a href="{{ book.file.url }}" class="btn btn-outline-secondary w-100" download>
+        <a href="{{ book.file.url }}" class="btn btn-soft w-100" download>
           <i class="bi bi-download me-1"></i>{% translate "Завантажити файл" %}
         </a>
       </div>
@@ -63,7 +63,7 @@
                 <a href="{% url 'book_library:folder' book.folder.pk %}">{{ book.folder.path_label }}</a>
               {% else %}<span>—</span>{% endif %}
               {% if is_owner %}
-                <button type="button" class="btn btn-sm btn-outline-secondary py-0"
+                <button type="button" class="btn btn-sm btn-soft py-0"
                         data-bs-toggle="modal" data-bs-target="#moveModal"
                         data-action="{% url 'book_library:book_move' book.pk %}"
                         data-title="{{ book.title }}"
@@ -75,7 +75,7 @@
                     {% csrf_token %}
                     <input type="hidden" name="folder" value="">
                     <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                    <button type="submit" class="btn btn-sm btn-outline-secondary py-0">
+                    <button type="submit" class="btn btn-sm btn-soft py-0">
                       <i class="bi bi-folder-minus me-1"></i>{% translate "Прибрати з теки" %}
                     </button>
                   </form>
@@ -147,10 +147,10 @@
         <div>
           <h2 class="h6 mb-1">{% translate "Мої нотатки" %}</h2>
           <p class="small text-body-secondary mb-0">
-            {% blocktranslate %}{{ annotation_count }} виділень у вашому шарі.{% endblocktranslate %}
+            {% blocktranslate %}Виділень у вашому шарі: {{ annotation_count }}.{% endblocktranslate %}
           </p>
         </div>
-        <a href="{% url 'annotations:book_annotations' book.pk %}" class="btn btn-outline-primary btn-sm">
+        <a href="{% url 'annotations:book_annotations' book.pk %}" class="btn btn-soft btn-sm">
           {% translate "Переглянути" %}
         </a>
       </div>
@@ -167,9 +167,9 @@
             <li class="list-group-item px-0 d-flex justify-content-between align-items-center gap-2">
               <span>
                 <i class="bi bi-mortarboard me-1"></i>{{ layer.owner.username }}
-                <span class="small text-body-secondary">· {% blocktranslate with count_=layer.annotation_count %}{{ count_ }} виділень{% endblocktranslate %}</span>
+                <span class="small text-body-secondary">· {% blocktranslate with count_=layer.annotation_count %}виділень: {{ count_ }}{% endblocktranslate %}</span>
               </span>
-              <a href="{% url 'book_library:book_reader' book.pk %}?layer={{ layer.pk }}" class="btn btn-outline-primary btn-sm">
+              <a href="{% url 'book_library:book_reader' book.pk %}?layer={{ layer.pk }}" class="btn btn-soft btn-sm">
                 {% translate "Відкрити" %}
               </a>
             </li>
@@ -218,11 +218,11 @@
           <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="h6 mb-0">{% translate "Спільний доступ" %}</h2>
             <div class="d-flex gap-2">
-              <a href="{% url 'sharing:access_create' %}?book={{ book.pk }}" class="btn btn-sm btn-outline-primary">
+              <a href="{% url 'sharing:access_create' %}?book={{ book.pk }}" class="btn btn-sm btn-soft">
                 {% translate "Надати групі" %}
               </a>
               <div class="dropdown">
-                <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle"
+                <button type="button" class="btn btn-sm btn-soft dropdown-toggle"
                         data-bs-toggle="dropdown" aria-expanded="false">
                   {% translate "Створити посилання" %}
                 </button>

@@ -88,11 +88,11 @@ class GroupPageTests(TestCase):
             self.client.get(reverse("book_library:book_detail", args=[book.pk])).status_code, 200
         )
 
-    def test_invite_member_button_is_outline_only(self):
+    def test_invite_member_button_is_secondary(self):
         self.client.force_login(self.teacher)
         response = self.client.get(reverse("sharing:group_detail", args=[self.group.pk]))
-        self.assertContains(response, 'class="btn btn-outline-primary mt-2"')
-        self.assertNotContains(response, "btn-primary btn btn-outline-primary")
+        self.assertContains(response, 'class="btn btn-soft mt-2"')
+        self.assertNotContains(response, "btn-primary btn btn-soft")
 
     def test_member_sees_detail_without_invitation_form(self):
         self.client.force_login(self.student)

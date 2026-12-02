@@ -39,7 +39,7 @@ class InvitationForm(forms.Form):
         super().__init__(*args, **kwargs)
         self.group = group
         invite_button = Submit("invite_member", _("Запросити"))
-        invite_button.field_classes = "btn btn-outline-primary mt-2"
+        invite_button.field_classes = "btn btn-soft mt-2"
 
         self.helper = FormHelper()
         self.helper.form_method = "post"

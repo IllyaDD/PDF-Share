@@ -92,6 +92,25 @@ h1, h2, h3, h4, h5, h6,
   --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
 }
 
+/* Другорядна дія з акцентом: синій текст на блакитному тлі. Слабша за .btn-primary,
+   але помітніша за сірі кнопки; сірими лишаються «Скасувати», скидання й неактивні чипи.
+   Текст — --app-primary-hover, бо з --app-primary на цьому тлі контраст нижчий за 4,5:1. */
+.btn-soft {
+  --bs-btn-color: var(--app-primary-hover);
+  --bs-btn-bg: var(--app-primary-soft);
+  --bs-btn-border-color: var(--app-primary-soft);
+  --bs-btn-hover-color: var(--app-primary-hover);
+  --bs-btn-hover-bg: var(--app-primary-soft-2);
+  --bs-btn-hover-border-color: var(--app-primary-soft-2);
+  --bs-btn-active-color: var(--app-primary-hover);
+  --bs-btn-active-bg: var(--app-primary-soft-2);
+  --bs-btn-active-border-color: var(--app-primary-soft-2);
+  --bs-btn-disabled-color: var(--app-primary-hover);
+  --bs-btn-disabled-bg: var(--app-primary-soft);
+  --bs-btn-disabled-border-color: var(--app-primary-soft);
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+}
+
 /* Кругла кнопка-іконка без рамки (меню, тема, «⋯»). */
 .btn-icon {
   --bs-btn-padding-x: 0;
@@ -249,6 +268,28 @@ h1, h2, h3, h4, h5, h6,
   --bs-btn-disabled-color: var(--bs-secondary-color);
   --bs-btn-disabled-bg: var(--bs-secondary-bg);
   --bs-btn-disabled-border-color: var(--bs-secondary-bg);
+}
+
+/* Нейтральні кнопки («Скасувати», «Відхилити», скидання пошуку, неактивні чипи, «⋯»):
+   темний текст, заливка й рамка замість сірого тексту Bootstrap, який губився на білому.
+   Перемикач мови лишається на .btn-light вище — там активну мову показує прапор.
+   Специфічність :not() вища за [data-bs-theme="dark"] .btn-light, тож правило діє в обох темах. */
+.btn-outline-secondary,
+.btn-secondary,
+.btn-light:not(.lang-switch .btn) {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-bg: var(--app-btn-neutral-bg);
+  --bs-btn-border-color: var(--app-btn-neutral-border);
+  --bs-btn-hover-color: var(--bs-body-color);
+  --bs-btn-hover-bg: var(--app-btn-neutral-hover-bg);
+  --bs-btn-hover-border-color: var(--app-btn-neutral-hover-border);
+  --bs-btn-active-color: var(--bs-body-color);
+  --bs-btn-active-bg: var(--app-btn-neutral-hover-bg);
+  --bs-btn-active-border-color: var(--app-btn-neutral-hover-border);
+  --bs-btn-disabled-color: var(--bs-secondary-color);
+  --bs-btn-disabled-bg: var(--app-btn-neutral-bg);
+  --bs-btn-disabled-border-color: var(--app-btn-neutral-border);
+  --bs-btn-focus-shadow-rgb: var(--bs-secondary-color-rgb);
 }
 
 [data-bs-theme="dark"] .text-bg-light {

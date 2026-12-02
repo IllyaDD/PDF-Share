@@ -15,9 +15,9 @@
           </div>
           <div class="d-flex flex-wrap gap-2">
             {% if user.has_usable_password %}
-              <a href="{% url 'accounts:password_change' %}" class="btn btn-outline-secondary btn-sm text-nowrap">{% translate "Змінити пароль" %}</a>
+              <a href="{% url 'accounts:password_change' %}" class="btn btn-soft btn-sm text-nowrap">{% translate "Змінити пароль" %}</a>
             {% endif %}
-            <a href="{% url 'accounts:edit_profile' %}" class="btn btn-outline-primary btn-sm text-nowrap">{% translate "Редагувати" %}</a>
+            <a href="{% url 'accounts:edit_profile' %}" class="btn btn-soft btn-sm text-nowrap">{% translate "Редагувати" %}</a>
           </div>
         </div>
 

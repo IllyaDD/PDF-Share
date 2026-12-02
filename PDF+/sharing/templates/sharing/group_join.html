@@ -17,7 +17,7 @@
             <i class="bi bi-link-45deg display-4 text-body-secondary opacity-50"></i>
             <h1 class="h5 mt-3 mb-2">{% translate "Посилання недоступне" %}</h1>
             <p class="text-body-secondary mb-4">{% translate "Посилання не існує або було вимкнене організатором." %}</p>
-            <a href="{% url 'book_library:home' %}" class="btn btn-outline-secondary">{% translate "На головну" %}</a>
+            <a href="{% url 'book_library:home' %}" class="btn btn-soft">{% translate "На головну" %}</a>
 
           {% else %}
             <i class="bi bi-mortarboard display-4 text-primary opacity-75"></i>
@@ -33,7 +33,7 @@
               <p class="text-body-secondary small mb-3">{% translate "Щоб приєднатися, увійдіть або створіть акаунт." %}</p>
               <div class="d-flex justify-content-center gap-2">
                 <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" class="btn btn-primary">{% translate "Увійти" %}</a>
-                <a href="{% url 'accounts:register' %}?next={{ request.path|urlencode }}" class="btn btn-outline-primary">{% translate "Зареєструватися" %}</a>
+                <a href="{% url 'accounts:register' %}?next={{ request.path|urlencode }}" class="btn btn-soft">{% translate "Зареєструватися" %}</a>
               </div>
             {% endif %}
           {% endif %}

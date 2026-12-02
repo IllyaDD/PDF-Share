@@ -37,6 +37,10 @@
   --app-outline: #E0E0E0;
   --app-text-muted: #9B9B9B;
   --app-quote: #777777;
+  --app-btn-neutral-bg: #EEF1F5;
+  --app-btn-neutral-border: #C9D0DA;
+  --app-btn-neutral-hover-bg: #E1E7EF;
+  --app-btn-neutral-hover-border: #AEB8C6;
 
   --app-banner-bg: #1A69F3;
   --app-banner-track: #538FF6;
@@ -112,6 +116,10 @@
   --app-outline: #2E3847;
   --app-text-muted: #7C8797;
   --app-quote: #A8B2C0;
+  --app-btn-neutral-bg: #262F3D;
+  --app-btn-neutral-border: #405066;
+  --app-btn-neutral-hover-bg: #2E3A4B;
+  --app-btn-neutral-hover-border: #56677F;
 
   --app-banner-bg: #1D4FB8;
   --app-banner-track: rgba(255, 255, 255, .25);

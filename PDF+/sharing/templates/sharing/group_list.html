@@ -47,7 +47,7 @@
           <a href="{% url 'sharing:group_detail' group.pk %}"
              class="text-decoration-none text-body fw-medium d-block text-truncate">{{ group.name }}</a>
           <span class="small text-body-secondary">
-            {% blocktranslate with members=group.memberships.count materials=group.accesses.count %}{{ members }} учасників · {{ materials }} матеріалів{% endblocktranslate %}
+            {% blocktranslate with members=group.memberships.count materials=group.accesses.count %}Учасників: {{ members }} · матеріалів: {{ materials }}{% endblocktranslate %}
           </span>
         </div>
         <div class="dropdown">

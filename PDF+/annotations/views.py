@@ -29,7 +29,7 @@ def book_annotations_view(request, book_pk):
     groups = list(layer.note_groups.all()) if layer else []
 
     # Теми за назвою (порожні теж — щоб їх можна було перейменувати чи видалити),
-    # «Без групи» останньою і лише коли в ній щось є.
+    # «Без теми» останньою і лише коли в ній щось є.
     sections = []
     for group in [*groups, None]:
         group_id = group.pk if group else None
@@ -131,5 +131,5 @@ def note_group_delete_view(request, pk):
     group = _own_group(request, pk)
     book_pk = group.layer.book_id
     delete_note_group(group)
-    messages.success(request, _("Тему видалено, її нотатки тепер «Без групи»."))
+    messages.success(request, _("Тему видалено, її нотатки тепер «Без теми»."))
     return redirect("annotations:book_annotations", book_pk=book_pk)

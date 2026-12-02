@@ -127,7 +127,7 @@ class Annotation(models.Model):
     selected_text = models.TextField(blank=True)
     note_text = models.TextField(blank=True)
     color = models.CharField(max_length=7, default="#FFEB3B")
-    # Тема нотатки; null — «Без групи».
+    # Тема нотатки; null — «Без теми».
     group = models.ForeignKey(
         NoteGroup,
         on_delete=models.SET_NULL,

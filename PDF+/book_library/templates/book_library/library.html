@@ -29,7 +29,7 @@
       </div>
       <a href="{% url 'book_library:book_upload' %}?folder={{ folder.pk }}" class="btn btn-primary btn-tall">{% translate "Додати підручник" %}</a>
     {% else %}
-      <a href="{% url 'book_library:folder_create' %}" class="btn btn-outline-app btn-tall">{% translate "Створити папку" %}</a>
+      <a href="{% url 'book_library:folder_create' %}" class="btn btn-outline-app btn-tall">{% translate "Створити теку" %}</a>
       <a href="{% url 'book_library:book_upload' %}" class="btn btn-primary btn-tall">{% translate "Завантажити PDF" %}</a>
     {% endif %}
   {% elif in_catalog %}
@@ -133,7 +133,7 @@
     {% if folder and is_owner and books %}
       <a href="{% url 'book_library:book_upload' %}?folder={{ folder.pk }}" class="upload-zone">
         <i class="bi bi-upload" aria-hidden="true"></i>
-        <span>{% translate "Завантаж PDF у цю теку — натисни «Додати підручник»" %}</span>
+        <span>{% translate "Завантажте PDF у цю теку — натисніть «Додати підручник»" %}</span>
       </a>
     {% endif %}
 

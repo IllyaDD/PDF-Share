@@ -25,7 +25,7 @@
         <div class="title" title="{{ book.title }}">{{ book.title }}</div>
         <div class="subtitle">
           {% if book.folder and book.owner_id == user.pk %}
-            {% blocktranslate with name=book.folder.name %}Папка «{{ name }}»{% endblocktranslate %} ·
+            {% blocktranslate with name=book.folder.name %}Тека «{{ name }}»{% endblocktranslate %} ·
           {% endif %}
           {% blocktranslate with pages=book.page_count %}{{ pages }} с.{% endblocktranslate %}
         </div>
@@ -92,7 +92,7 @@
       <div class="h-100 d-flex flex-column align-items-center justify-content-center text-body-secondary p-4 text-center">
         <div class="spinner-border mb-3" role="status"><span class="visually-hidden">{% translate "Завантаження" %}</span></div>
         <p class="mb-1">{% translate "Готуємо документ…" %}</p>
-        <a href="{{ book.file.url }}" class="btn btn-sm btn-outline-secondary mt-2" target="_blank" rel="noopener">
+        <a href="{{ book.file.url }}" class="btn btn-sm btn-soft mt-2" target="_blank" rel="noopener">
           {% translate "Відкрити файл у новій вкладці" %}
         </a>
       </div>
@@ -168,7 +168,7 @@
         <div class="px-3 py-2 border-bottom" id="topicSwitch" data-own-only>
           <div class="d-flex align-items-center justify-content-between mb-2">
             <span class="small text-uppercase text-body-secondary fw-semibold">{% translate "Теми" %}</span>
-            <button type="button" class="btn btn-sm btn-outline-primary" data-topic-add>
+            <button type="button" class="btn btn-sm btn-soft" data-topic-add>
               <i class="bi bi-plus-lg me-1"></i>{% translate "Тема" %}
             </button>
           </div>
@@ -176,7 +176,7 @@
             <button type="button" class="btn btn-sm rounded-pill topic-chip btn-primary"
                     data-topic="all" aria-pressed="true">{% translate "Усі" %}</button>
             <button type="button" class="btn btn-sm rounded-pill topic-chip btn-outline-secondary"
-                    data-topic="none" aria-pressed="false">{% translate "Без групи" %}</button>
+                    data-topic="none" aria-pressed="false">{% translate "Без теми" %}</button>
             {% for group in note_groups_data %}
               <button type="button" class="btn btn-sm rounded-pill topic-chip btn-outline-secondary"
                       data-topic="{{ group.id }}" aria-pressed="false">{{ group.name }}</button>

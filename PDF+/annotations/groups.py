@@ -38,7 +38,7 @@ def rename_note_group(group, name):
 
 @transaction.atomic
 def delete_note_group(group):
-    """Нотатки лишаються «Без групи» з новим updated_at — так їх побачить дельта синку."""
+    """Нотатки лишаються «Без теми» з новим updated_at — так їх побачить дельта синку."""
     group.annotations.update(group=None, updated_at=timezone.now())
     group.delete()
 
@@ -48,7 +48,7 @@ def group_fields(payload, book_id, owner, client_groups=None, released_ids=froze
 
     Тема має належати шару owner на книзі book_id. client_groups — теми, створені
     в цьому ж пуші синку: {client_id: NoteGroup}; released_ids — id тем, видалених у цьому
-    пуші: нотатка в такій темі стає «Без групи», а решта її змін не губиться.
+    пуші: нотатка в такій темі стає «Без теми», а решта її змін не губиться.
     """
     if client_groups is not None and "group_client_id" in payload:
         try:
