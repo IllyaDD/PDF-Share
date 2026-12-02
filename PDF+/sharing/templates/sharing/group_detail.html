@@ -8,7 +8,7 @@
 
 {% block page_actions %}
   {% if is_owner %}
-    <a href="{% url 'sharing:group_edit' group.pk %}" class="btn btn-outline-secondary">{% translate "Перейменувати" %}</a>
+    <a href="{% url 'sharing:group_edit' group.pk %}" class="btn btn-soft">{% translate "Перейменувати" %}</a>
   {% elif is_member %}
     <button type="button" class="btn btn-outline-danger"
             data-bs-toggle="modal" data-bs-target="#confirmModal"
@@ -73,13 +73,13 @@
               <input type="text" class="form-control font-monospace" readonly
                      value="{{ request.scheme }}://{{ request.get_host }}{% url 'sharing:group_join' group.invite_token %}"
                      aria-label="{% translate "URL для приєднання" %}">
-              <button class="btn btn-outline-secondary" type="button" data-copy-input title="{% translate "Скопіювати" %}">
+              <button class="btn btn-soft" type="button" data-copy-input title="{% translate "Скопіювати" %}">
                 <i class="bi bi-clipboard"></i>
               </button>
             </div>
             <form method="post" action="{% url 'sharing:group_invite' group.pk %}" class="d-flex gap-2">
               {% csrf_token %}
-              <button type="submit" name="action" value="regenerate" class="btn btn-sm btn-outline-secondary">
+              <button type="submit" name="action" value="regenerate" class="btn btn-sm btn-soft">
                 <i class="bi bi-arrow-repeat me-1"></i>{% translate "Оновити" %}
               </button>
               <button type="submit" name="action" value="disable" class="btn btn-sm btn-outline-danger">
@@ -90,7 +90,7 @@
             <p class="small text-body-secondary mb-3">{% translate "Посилання вимкнене. Учасники можуть вступити лише за запрошенням." %}</p>
             <form method="post" action="{% url 'sharing:group_invite' group.pk %}">
               {% csrf_token %}
-              <button type="submit" name="action" value="regenerate" class="btn btn-sm btn-outline-primary">
+              <button type="submit" name="action" value="regenerate" class="btn btn-sm btn-soft">
                 <i class="bi bi-link-45deg me-1"></i>{% translate "Створити посилання" %}
               </button>
             </form>
@@ -140,7 +140,7 @@
           <h2 class="h6 mb-0">{% translate "Доступні матеріали" %}</h2>
           {% if is_owner %}
             <a href="{% url 'sharing:access_create' %}?group={{ group.pk }}"
-               class="btn btn-sm btn-outline-primary">{% translate "Надати доступ" %}</a>
+               class="btn btn-sm btn-soft">{% translate "Надати доступ" %}</a>
           {% endif %}
         </div>
 
@@ -151,7 +151,7 @@
               {% if access.book %}{{ access.book.title }}{% else %}{{ access.folder.name }}{% endif %}
             </span>
             <a href="{% if access.book %}{% url 'book_library:book_detail' access.book.pk %}{% else %}{% url 'book_library:folder' access.folder.pk %}{% endif %}"
-               class="btn btn-sm btn-outline-secondary py-0">{{ access.get_permission_display }}</a>
+               class="btn btn-sm btn-soft py-0">{{ access.get_permission_display }}</a>
             {% if is_owner %}
               <button type="button" class="btn btn-sm btn-link text-danger p-0 px-1"
                       data-bs-toggle="modal" data-bs-target="#confirmModal"

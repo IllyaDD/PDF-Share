@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PDF+\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 18:46+0200\n"
+"POT-Creation-Date: 2026-12-02 19:22+0200\n"
 "PO-Revision-Date: 2026-10-12 00:00+0000\n"
 "Last-Translator: IllyaDD\n"
 "Language-Team: English\n"
@@ -677,8 +677,9 @@ msgid "Назад"
 msgstr "Back"
 
 #: book_library/templates/book_library/book_reader.html:28
+#: book_library/views.py:461
 #, python-format
-msgid "Папка «%(name)s»"
+msgid "Тека «%(name)s»"
 msgstr "Folder “%(name)s”"
 
 #: book_library/templates/book_library/book_reader.html:30
@@ -1080,7 +1081,7 @@ msgstr "Add textbook"
 
 #: book_library/templates/book_library/library.html:32
 #: templates/partials/sidebar.html:25
-msgid "Створити папку"
+msgid "Створити теку"
 msgstr "Create folder"
 
 #: book_library/templates/book_library/library.html:38
@@ -1094,7 +1095,7 @@ msgstr "Search this folder and subfolders…,Search the whole library…"
 #: book_library/templates/book_library/library.html:55
 #: book_library/templates/book_library/library.html:71
 #: book_library/templates/book_library/shared_with_me.html:8
-#: book_library/views.py:80
+#: book_library/views.py:80 templates/partials/sidebar.html:23
 msgid "Теки"
 msgstr "Folders"
 
@@ -1473,11 +1474,6 @@ msgstr "Folder updated."
 #: book_library/views.py:460
 msgid "Редагування теки"
 msgstr "Edit folder"
-
-#: book_library/views.py:461
-#, python-format
-msgid "Тека «%(name)s»"
-msgstr "Folder “%(name)s”"
 
 #: book_library/views.py:473
 msgid "Теку видалено."
@@ -2233,10 +2229,6 @@ msgstr "Where to search"
 msgid "Знайти"
 msgstr "Search"
 
-#: templates/partials/sidebar.html:23
-msgid "Папки"
-msgstr "Folders"
-
 #: templates/partials/sidebar.html:34
 msgid "Папок ще нема"
 msgstr "No folders yet"
@@ -2507,6 +2499,13 @@ msgstr "Profile updated!"
 #: users/views.py:169
 msgid "Акаунт видалено."
 msgstr "Account deleted."
+
+#, python-format
+#~ msgid "Папка «%(name)s»"
+#~ msgstr "Folder “%(name)s”"
+
+#~ msgid "Папки"
+#~ msgstr "Folders"
 
 #~ msgid "Б"
 #~ msgstr "B"

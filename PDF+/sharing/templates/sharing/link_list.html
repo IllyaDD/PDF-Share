@@ -44,7 +44,7 @@
                   <input type="text" class="form-control font-monospace" readonly
                          value="{{ request.scheme }}://{{ request.get_host }}{% url 'sharing:share_view' link.token %}"
                          aria-label="{% translate "URL посилання" %}">
-                  <button class="btn btn-outline-secondary" type="button" data-copy-input title="{% translate "Скопіювати" %}">
+                  <button class="btn btn-soft" type="button" data-copy-input title="{% translate "Скопіювати" %}">
                     <i class="bi bi-clipboard"></i>
                   </button>
                 </div>

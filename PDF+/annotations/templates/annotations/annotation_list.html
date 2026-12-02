@@ -28,7 +28,7 @@
               {% csrf_token %}
               <input type="text" name="name" value="{{ section.group.name }}" maxlength="100" required
                      class="form-control form-control-sm" aria-label="{% translate "Нова назва теми" %}">
-              <button type="submit" class="btn btn-sm btn-outline-secondary" title="{% translate "Перейменувати" %}">
+              <button type="submit" class="btn btn-sm btn-soft" title="{% translate "Перейменувати" %}">
                 <i class="bi bi-pencil"></i>
               </button>
             </form>

@@ -381,7 +381,7 @@ if (viewer) {
       const total = topicScoped().length;
       filterSummary.textContent = hiddenColors.size
         ? interpolate(gettext("%(shown)s з %(total)s"), { shown: visibleSorted().length, total }, true)
-        : interpolate(gettext("%(total)s міток"), { total }, true);
+        : interpolate(gettext("Міток: %(total)s"), { total }, true);
     }
     filterReset?.classList.toggle("d-none", hiddenColors.size === 0);
   }
@@ -439,7 +439,7 @@ if (viewer) {
     }
     const current = annotation.group === null ? "none" : String(annotation.group);
     const add = buildTopicChip("new", gettext("+ Нова"), false);
-    add.classList.replace("btn-outline-secondary", "btn-outline-primary");
+    add.classList.replace("btn-outline-secondary", "btn-soft");
     popoverTopicChips.replaceChildren(
       buildTopicChip("none", gettext("Без групи"), current === "none"),
       ...sortedGroups().map((group) =>

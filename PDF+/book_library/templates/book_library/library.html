@@ -29,7 +29,7 @@
       </div>
       <a href="{% url 'book_library:book_upload' %}?folder={{ folder.pk }}" class="btn btn-primary btn-tall">{% translate "Додати підручник" %}</a>
     {% else %}
-      <a href="{% url 'book_library:folder_create' %}" class="btn btn-outline-app btn-tall">{% translate "Створити папку" %}</a>
+      <a href="{% url 'book_library:folder_create' %}" class="btn btn-outline-app btn-tall">{% translate "Створити теку" %}</a>
       <a href="{% url 'book_library:book_upload' %}" class="btn btn-primary btn-tall">{% translate "Завантажити PDF" %}</a>
     {% endif %}
   {% elif in_catalog %}

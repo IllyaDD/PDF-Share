@@ -20,9 +20,9 @@
   </a>
 
   <div class="side-label">
-    <span>{% translate "Папки" %}</span>
+    <span>{% translate "Теки" %}</span>
     <a href="{% url 'book_library:folder_create' %}" class="side-label-action"
-       title="{% translate "Створити папку" %}" aria-label="{% translate "Створити папку" %}"><i class="bi bi-plus-lg"></i></a>
+       title="{% translate "Створити теку" %}" aria-label="{% translate "Створити теку" %}"><i class="bi bi-plus-lg"></i></a>
   </div>
   {% for item in sidebar_folders %}
     <a class="side-link {% if url_name == 'folder' and current_pk == item.pk %}active{% endif %}"

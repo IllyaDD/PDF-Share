@@ -6,7 +6,7 @@
 {% block breadcrumbs %}{% include "partials/breadcrumbs.html" %}{% endblock %}
 
 {% block page_actions %}
-  <a href="{% url 'book_library:folder' folder.pk %}" class="btn btn-outline-secondary">
+  <a href="{% url 'book_library:folder' folder.pk %}" class="btn btn-soft">
     <i class="bi bi-arrow-left me-1"></i>{% translate "До теки" %}
   </a>
   <a href="{% url 'book_library:book_upload' %}?folder={{ folder.pk }}" class="btn btn-primary">
@@ -36,7 +36,7 @@
               {% csrf_token %}
               <input type="hidden" name="folder" value="{{ folder.pk }}">
               <input type="hidden" name="next" value="{{ request.get_full_path }}">
-              <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">
+              <button type="submit" class="btn btn-sm btn-soft text-nowrap">
                 <i class="bi bi-plus-lg me-1"></i>{% translate "Додати" %}
               </button>
             </form>
