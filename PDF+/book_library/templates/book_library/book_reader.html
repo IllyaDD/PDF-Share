@@ -176,7 +176,7 @@
             <button type="button" class="btn btn-sm rounded-pill topic-chip btn-primary"
                     data-topic="all" aria-pressed="true">{% translate "Усі" %}</button>
             <button type="button" class="btn btn-sm rounded-pill topic-chip btn-outline-secondary"
-                    data-topic="none" aria-pressed="false">{% translate "Без групи" %}</button>
+                    data-topic="none" aria-pressed="false">{% translate "Без теми" %}</button>
             {% for group in note_groups_data %}
               <button type="button" class="btn btn-sm rounded-pill topic-chip btn-outline-secondary"
                       data-topic="{{ group.id }}" aria-pressed="false">{{ group.name }}</button>

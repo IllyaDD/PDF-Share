@@ -19,7 +19,7 @@
         <div class="d-flex flex-wrap align-items-center gap-2 mt-4 mb-2">
           <h2 class="h5 mb-0">
             <i class="bi {% if section.group %}bi-folder2-open{% else %}bi-folder2{% endif %} me-1"></i>
-            {% if section.group %}{{ section.group.name }}{% else %}{% translate "Без групи" %}{% endif %}
+            {% if section.group %}{{ section.group.name }}{% else %}{% translate "Без теми" %}{% endif %}
           </h2>
           <span class="badge text-bg-light border">{{ section.count }}</span>
           {% if section.group %}
@@ -36,7 +36,7 @@
                     data-bs-toggle="modal" data-bs-target="#confirmModal"
                     data-action="{% url 'annotations:note_group_delete' section.group.pk %}"
                     data-title="{% blocktranslate with name=section.group.name %}Видалити тему «{{ name }}»?{% endblocktranslate %}"
-                    data-text="{% translate "Нотатки не зникнуть — вони перейдуть у «Без групи»." %}"
+                    data-text="{% translate "Нотатки не зникнуть — вони перейдуть у «Без теми»." %}"
                     data-confirm="{% translate "Видалити тему" %}">
               <i class="bi bi-trash"></i>
             </button>

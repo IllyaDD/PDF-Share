@@ -89,7 +89,7 @@ msgstr "Open book"
 
 #: annotations/templates/annotations/annotation_list.html:22
 #: book_library/templates/book_library/book_reader.html:179
-msgid "Без групи"
+msgid "Без теми"
 msgstr "No topic"
 
 #: annotations/templates/annotations/annotation_list.html:30
@@ -115,7 +115,7 @@ msgid "Видалити тему «%(name)s»?"
 msgstr "Delete topic “%(name)s”?"
 
 #: annotations/templates/annotations/annotation_list.html:39
-msgid "Нотатки не зникнуть — вони перейдуть у «Без групи»."
+msgid "Нотатки не зникнуть — вони перейдуть у «Без теми»."
 msgstr "The notes will stay — they move to “No topic”."
 
 #: annotations/templates/annotations/annotation_list.html:48
@@ -304,7 +304,7 @@ msgid "Тему перейменовано."
 msgstr "Topic renamed."
 
 #: annotations/views.py:134
-msgid "Тему видалено, її нотатки тепер «Без групи»."
+msgid "Тему видалено, її нотатки тепер «Без теми»."
 msgstr "Topic deleted; its notes are now under “No topic”."
 
 #: book_library/forms.py:42
@@ -554,7 +554,7 @@ msgstr "Last read on %(date)s."
 
 #: book_library/templates/book_library/book_detail.html:150
 #, python-format
-msgid "%(annotation_count)s виділень у вашому шарі."
+msgid "Виділень у вашому шарі: %(annotation_count)s."
 msgstr "Highlights in your layer: %(annotation_count)s."
 
 #: book_library/templates/book_library/book_detail.html:154
@@ -571,7 +571,7 @@ msgstr "Open in the reader as a separate read-only layer."
 
 #: book_library/templates/book_library/book_detail.html:170
 #, python-format
-msgid "%(count_)s виділень"
+msgid "виділень: %(count_)s"
 msgstr "highlights: %(count_)s"
 
 #: book_library/templates/book_library/book_detail.html:173
@@ -1122,7 +1122,7 @@ msgid "Дії"
 msgstr "Actions"
 
 #: book_library/templates/book_library/library.html:136
-msgid "Завантаж PDF у цю теку — натисни «Додати підручник»"
+msgid "Завантажте PDF у цю теку — натисніть «Додати підручник»"
 msgstr "Upload a PDF to this folder — click “Add textbook”"
 
 #: book_library/templates/book_library/library.html:143
@@ -1863,7 +1863,7 @@ msgstr "My groups"
 
 #: sharing/templates/sharing/group_list.html:50
 #, python-format
-msgid "%(members)s учасників · %(materials)s матеріалів"
+msgid "Учасників: %(members)s · матеріалів: %(materials)s"
 msgstr "Members: %(members)s · Materials: %(materials)s"
 
 #: sharing/templates/sharing/group_list.html:54
@@ -1956,7 +1956,7 @@ msgstr "With the author's notes — read only."
 
 #: sharing/templates/sharing/share_view.html:43
 #, python-format
-msgid "%(books)s книг · від %(author)s"
+msgid "Книг: %(books)s · від %(author)s"
 msgstr "Books: %(books)s · by %(author)s"
 
 #: sharing/templates/sharing/share_view.html:51
@@ -2338,7 +2338,7 @@ msgid "Вхід"
 msgstr "Log in"
 
 #: users/templates/users/login.html:9
-msgid "Твої підручники з нотатками"
+msgid "Ваші підручники з нотатками"
 msgstr "Your textbooks with notes"
 
 #: users/templates/users/login.html:16
@@ -2460,7 +2460,7 @@ msgid "Видалити назавжди"
 msgstr "Delete forever"
 
 #: users/templates/users/register.html:9
-msgid "Створи акаунт, щоб зберігати нотатки"
+msgid "Створіть акаунт, щоб зберігати нотатки"
 msgstr "Create an account to keep your notes"
 
 #: users/templates/users/register.html:18

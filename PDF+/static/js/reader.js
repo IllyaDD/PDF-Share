@@ -418,7 +418,7 @@ if (viewer) {
     if (topicChips) {
       topicChips.replaceChildren(
         buildTopicChip("all", gettext("Усі"), activeTopic === "all"),
-        buildTopicChip("none", gettext("Без групи"), activeTopic === "none"),
+        buildTopicChip("none", gettext("Без теми"), activeTopic === "none"),
         ...sortedGroups().map((group) =>
           buildTopicChip(String(group.id), group.name, activeTopic === String(group.id)),
         ),
@@ -428,7 +428,7 @@ if (viewer) {
       const group = noteGroups.get(Number(activeTopic));
       topicHint.textContent = group
         ? interpolate(gettext("Нові виділення потрапляють у тему «%(name)s»."), { name: group.name }, true)
-        : gettext("Нові виділення потрапляють у «Без групи».");
+        : gettext("Нові виділення потрапляють у «Без теми».");
     }
   }
 
@@ -441,7 +441,7 @@ if (viewer) {
     const add = buildTopicChip("new", gettext("+ Нова"), false);
     add.classList.replace("btn-outline-secondary", "btn-soft");
     popoverTopicChips.replaceChildren(
-      buildTopicChip("none", gettext("Без групи"), current === "none"),
+      buildTopicChip("none", gettext("Без теми"), current === "none"),
       ...sortedGroups().map((group) =>
         buildTopicChip(String(group.id), group.name, current === String(group.id)),
       ),

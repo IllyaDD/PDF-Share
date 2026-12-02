@@ -147,7 +147,7 @@
         <div>
           <h2 class="h6 mb-1">{% translate "Мої нотатки" %}</h2>
           <p class="small text-body-secondary mb-0">
-            {% blocktranslate %}{{ annotation_count }} виділень у вашому шарі.{% endblocktranslate %}
+            {% blocktranslate %}Виділень у вашому шарі: {{ annotation_count }}.{% endblocktranslate %}
           </p>
         </div>
         <a href="{% url 'annotations:book_annotations' book.pk %}" class="btn btn-soft btn-sm">
@@ -167,7 +167,7 @@
             <li class="list-group-item px-0 d-flex justify-content-between align-items-center gap-2">
               <span>
                 <i class="bi bi-mortarboard me-1"></i>{{ layer.owner.username }}
-                <span class="small text-body-secondary">· {% blocktranslate with count_=layer.annotation_count %}{{ count_ }} виділень{% endblocktranslate %}</span>
+                <span class="small text-body-secondary">· {% blocktranslate with count_=layer.annotation_count %}виділень: {{ count_ }}{% endblocktranslate %}</span>
               </span>
               <a href="{% url 'book_library:book_reader' book.pk %}?layer={{ layer.pk }}" class="btn btn-soft btn-sm">
                 {% translate "Відкрити" %}

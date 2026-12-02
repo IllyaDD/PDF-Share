@@ -55,7 +55,7 @@ msgid "Усі"
 msgstr "All"
 
 #: static/js/reader.js:421 static/js/reader.js:444
-msgid "Без групи"
+msgid "Без теми"
 msgstr "No topic"
 
 #: static/js/reader.js:430
@@ -63,7 +63,7 @@ msgid "Нові виділення потрапляють у тему «%(name)s
 msgstr "New highlights go to the topic “%(name)s”."
 
 #: static/js/reader.js:431
-msgid "Нові виділення потрапляють у «Без групи»."
+msgid "Нові виділення потрапляють у «Без теми»."
 msgstr "New highlights go to “No topic”."
 
 #: static/js/reader.js:441

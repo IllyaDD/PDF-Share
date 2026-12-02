@@ -1134,7 +1134,7 @@ class ShareLinkTopicTests(SharedLayerTestCase):
         self.answers = NoteGroup.objects.create(layer=self.layer, name="Відповіді")
         self.in_formulas = self._note(self.formulas, "E = mc²", page=5)
         self.in_answers = self._note(self.answers, "Відповідь: 42", page=6)
-        # self.annotation з SharedLayerTestCase лишається «Без групи».
+        # self.annotation з SharedLayerTestCase лишається «Без теми».
 
     def _note(self, group, text, page=5):
         return Annotation.objects.create(
@@ -1281,7 +1281,7 @@ class NoteGroupPageTests(TestCase):
             [("Козацтво", 1), ("Порожня", 0), (None, 1)],
         )
         self.assertTrue(response.context["show_group_headings"])
-        self.assertContains(response, "Без групи")
+        self.assertContains(response, "Без теми")
         self.assertContains(response, "У темі поки нема нотаток.")
         self.assertEqual(response.context["pages_with_notes"], 2)
 
@@ -1289,7 +1289,7 @@ class NoteGroupPageTests(TestCase):
         NoteGroup.objects.all().delete()
         response = self.client.get(self.url)
         self.assertFalse(response.context["show_group_headings"])
-        self.assertNotContains(response, "Без групи")
+        self.assertNotContains(response, "Без теми")
         self.assertContains(response, "Сторінка 1")
 
     def test_rename(self):
