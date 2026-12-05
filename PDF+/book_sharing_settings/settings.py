@@ -249,8 +249,8 @@ PASSWORD_RESET_TIMEOUT = 60 * 60 * 24
 ADMIN_URL = config("ADMIN_SITE_URL", default="admin").strip("/") or "admin"
 
 UNFOLD = {
-    "SITE_TITLE": "PDF Share",
-    "SITE_HEADER": "PDF Share",
+    "SITE_TITLE": "PDF+",
+    "SITE_HEADER": "PDF+",
     "SITE_SYMBOL": "menu_book",
     "SHOW_HISTORY": True,
     "SHOW_VIEW_ON_SITE": False,

@@ -17,7 +17,7 @@
     <div class="auth-sheets"><span class="auth-sheet is-a"></span><span class="auth-sheet is-b"></span></div>
   </div>
 
-  <div class="auth-prefs">{% include "partials/prefs_controls.html" %}</div>
+  {% block auth_prefs %}<div class="auth-prefs">{% include "partials/prefs_controls.html" %}</div>{% endblock %}
 
   <a class="app-brand auth-brand" href="{% url 'book_library:home' %}">
     {% include "partials/logo.html" %}<span>PDF+</span>

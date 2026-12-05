@@ -163,7 +163,9 @@ Blob може належати кільком книгам: «Додати у с
 `reader.js` не шле `range.getClientRects()` як є: текстовий шар PDF.js часто дає span на
 кожне слово, і велике виділення перевищило б `MAX_RECTS`. `static/js/highlight-rects.fitRects()`
 зливає прямокутники по рядках, а якщо й так не вкладається в ліміт (його читалка бере з
-`data-max-rects`) — кожен рядок цілком. Ліміт на сервері не послаблюй.
+`data-max-rects`) — кожен рядок цілком. Ліміт на сервері не послаблюй. Межі виділення
+посеред слова `reader.js` зсуває до країв слова, а текст для нотатки чистить
+`static/js/selection-text.cleanSelectedText()` (переноси на `<br>` кінців рядків PDF.js).
 
 `annotations/validators.py` перевіряє кожне поле payload'у перед записом у `JSONField`
 (структура прямокутників, ліміти `MAX_RECTS`/`MAX_NOTE_LENGTH`, hex-колір). `PayloadError`
@@ -304,6 +306,11 @@ share-посилання з `include_annotations` (шар автора поси�
 - Sentry ініціалізується лише за непорожнього `SENTRY_DSN`; локально й у тестах DSN
   порожній і жодного мережевого трафіку нема. `send_default_pii=False` — не вмикай без причини.
 - Редиректи за `?next=` проходять через `_safe_next()` (`url_has_allowed_host_and_scheme`).
+- Сторінки помилок — `templates/{400,403,403_csrf,404,500}.html` на `error_base.html`
+  (стандартні в'юхи Django, без `handler*`). `500.html` і `403_csrf.html` рендеряться **без
+  request і контекст-процесорів** — лише `static`/`url`/`translate`, жодних змінних і запитів у
+  базу; тому `error_base.html` прибирає банер кукі й перемикач мови. Перевірка —
+  `ErrorPagesTests` (тестові маршрути, що кидають 400/403/500).
 - `/health/` (healthcheck Docker) — це `HealthCheckMiddleware` (`book_sharing_settings/health.py`),
   а не в'юха: він **перший** у `MIDDLEWARE`, щоб відповідати до перевірки `ALLOWED_HOSTS`
   (контейнер ходить на `localhost`). Нові middleware ставити після нього.

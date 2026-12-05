@@ -579,6 +579,7 @@ class ReaderWiringTests(TestCase):
         self.assertContains(self.response, "/static/vendor/pdfjs/pdf.worker.min.mjs")
         self.assertContains(self.response, 'data-highlight-rects-url="/static/js/highlight-rects.js"')
         self.assertContains(self.response, f'data-max-rects="{MAX_RECTS}"')
+        self.assertContains(self.response, 'data-selection-text-url="/static/js/selection-text.js"')
         self.assertContains(self.response, "/static/vendor/pdfjs/text_layer.css")
 
     def test_reader_module_loaded_as_esm(self):

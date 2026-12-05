@@ -1,0 +1,8 @@
+{% extends "error_base.html" %}
+{% load i18n %}
+{# Рендериться без request і без бази: жодних змінних контексту, лише static, url і translate. #}
+
+{% block title %}{% translate "Помилка сервера" %} — PDF+{% endblock %}
+{% block error_code %}500{% endblock %}
+{% block error_heading %}{% translate "Щось пішло не так" %}{% endblock %}
+{% block error_text %}{% translate "На сервері сталася помилка. Ми вже знаємо про неї — спробуйте трохи пізніше." %}{% endblock %}

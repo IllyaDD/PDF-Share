@@ -79,6 +79,7 @@
          data-pdfjs-url="{% static 'vendor/pdfjs/pdf.min.mjs' %}"
          data-pdfjs-worker-url="{% static 'vendor/pdfjs/pdf.worker.min.mjs' %}"
          data-highlight-rects-url="{% static 'js/highlight-rects.js' %}"
+         data-selection-text-url="{% static 'js/selection-text.js' %}"
          data-max-rects="{{ max_rects }}"
          data-csrf-token="{{ csrf_token }}"
          data-annotations-url="{% url 'annotations:api_book_annotations' book.pk %}"
