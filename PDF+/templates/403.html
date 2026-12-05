@@ -1,0 +1,16 @@
+{% extends "error_base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Доступ заборонено" %} — PDF+{% endblock %}
+{% block error_code %}403{% endblock %}
+{% block error_heading %}{% translate "Доступ заборонено" %}{% endblock %}
+{% block error_text %}{% translate "У вас немає прав на цю сторінку. Якщо матеріалом з вами поділилися, попросіть власника відкрити доступ ще раз." %}{% endblock %}
+
+{% block error_actions %}
+  {% if not user.is_authenticated %}
+    <a class="btn btn-primary" href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">{% translate "Увійти" %}</a>
+    <a class="btn btn-outline-primary" href="{% url 'book_library:home' %}">{% translate "На головну" %}</a>
+  {% else %}
+    {{ block.super }}
+  {% endif %}
+{% endblock %}

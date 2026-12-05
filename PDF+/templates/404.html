@@ -1,0 +1,7 @@
+{% extends "error_base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Сторінку не знайдено" %} — PDF+{% endblock %}
+{% block error_code %}404{% endblock %}
+{% block error_heading %}{% translate "Сторінку не знайдено" %}{% endblock %}
+{% block error_text %}{% translate "Можливо, адреса з помилкою, матеріал видалили або посилання на нього більше не діє." %}{% endblock %}

@@ -23,7 +23,7 @@ from sharing.models import Group, GroupAccess, GroupMembership, ShareLink
 from users.models import User
 
 from .consent import CONSENT_ALL, CONSENT_COOKIE, CONSENT_MAX_AGE, CONSENT_NECESSARY
-from .dashboard import dashboard_callback
+from .dashboard import dashboard_callback, environment_callback
 from .testing import FILESYSTEM_STORAGES
 
 TEST_MEDIA_ROOT = tempfile.mkdtemp(prefix="pdfplus-test-media-")
@@ -119,15 +119,24 @@ class DashboardTests(TestCase):
         return dashboard_callback(request, {})
 
     def test_stats_count_business_objects(self):
-        stats = {item["title"]: item["value"] for item in self._context()["stats"]}
-        self.assertEqual(stats["Users"], 2)
-        self.assertEqual(stats["Group owners"], 1)
-        self.assertEqual(stats["Group members"], 1)
-        self.assertEqual(stats["Books"], 1)
-        self.assertEqual(stats["Folders"], 1)
-        self.assertEqual(stats["Annotations"], 1)
-        self.assertEqual(stats["Groups"], 1)
-        self.assertEqual(stats["Active share links"], 1)
+        stats = {str(item["title"]): item["value"] for item in self._context()["stats"]}
+        self.assertEqual(stats["Користувачі"], 2)
+        self.assertEqual(stats["Організатори груп"], 1)
+        self.assertEqual(stats["Учасники груп"], 1)
+        self.assertEqual(stats["Книги"], 1)
+        self.assertEqual(stats["Теки"], 1)
+        self.assertEqual(stats["Нотатки"], 1)
+        self.assertEqual(stats["Групи"], 1)
+        self.assertEqual(stats["Активні посилання"], 1)
+
+    def test_labels_follow_active_language(self):
+        with translation.override("en"):
+            context = self._context()
+            titles = [str(item["title"]) for item in context["stats"]]
+        self.assertIn("Group owners", titles)
+        self.assertIn("Active share links", titles)
+        labels = [d["label"] for d in json.loads(context["activity_chart"])["datasets"]]
+        self.assertEqual(labels, ["Users", "Books", "Notes"])
 
     def test_chart_covers_last_30_days_ending_today(self):
         chart = json.loads(self._context()["activity_chart"])
@@ -141,9 +150,9 @@ class DashboardTests(TestCase):
 
         chart = json.loads(self._context()["activity_chart"])
         by_label = {d["label"]: d["data"] for d in chart["datasets"]}
-        self.assertEqual(by_label["Users"][-1], 2)
-        self.assertEqual(by_label["Annotations"][-1], 1)
-        self.assertEqual(sum(by_label["Books"]), 0)
+        self.assertEqual(by_label["Користувачі"][-1], 2)
+        self.assertEqual(by_label["Нотатки"][-1], 1)
+        self.assertEqual(sum(by_label["Книги"]), 0)
 
     def test_index_renders_stats_and_chart(self):
         root = User.objects.create_superuser(
@@ -151,9 +160,32 @@ class DashboardTests(TestCase):
         )
         self.client.force_login(root)
         response = self.client.get(reverse("admin:index"))
-        self.assertContains(response, "Group owners")
-        self.assertContains(response, "Active share links")
+        self.assertContains(response, "Організатори груп")
+        self.assertContains(response, "Активні посилання")
+        self.assertContains(response, "Активність за останні 30 днів")
         self.assertContains(response, 'data-type="line"')
+        self.assertNotContains(response, "Group owners")
+        self.assertNotContains(response, "Activity")
+        # Бренд адмінки той самий, що й на сайті.
+        self.assertContains(response, "PDF+")
+        self.assertNotContains(response, "PDF Share")
+
+    def test_sidebar_is_ukrainian(self):
+        root = User.objects.create_superuser(
+            username="root", email="root@example.com", password="parol-parol-42"
+        )
+        self.client.force_login(root)
+        response = self.client.get(reverse("admin:index"))
+        for label in ("Огляд", "Панель керування", "Бібліотека", "Спільний доступ"):
+            with self.subTest(label=label):
+                self.assertContains(response, label)
+
+    def test_environment_badge_is_translated(self):
+        request = RequestFactory().get("/")
+        with self.settings(DEBUG=False):
+            self.assertEqual(str(environment_callback(request)[0]), "Робочий сервер")
+        with self.settings(DEBUG=True):
+            self.assertEqual(str(environment_callback(request)[0]), "Розробка")
 
 
 class AdminLoginRedirectTests(TestCase):
@@ -461,3 +493,94 @@ class StaticAssetsTests(TestCase):
         self.client.logout()
         self.assertContains(self.client.get(reverse("accounts:login")), "css/auth.css")
         self.assertNotContains(self.client.get(reverse("book_library:home")), "css/auth.css")
+
+
+# Тестові маршрути для сторінок помилок: справжні в'юхи 403/400/500 штучно не викличеш.
+def _raise_permission_denied(request):
+    from django.core.exceptions import PermissionDenied
+
+    raise PermissionDenied
+
+
+def _raise_bad_request(request):
+    from django.core.exceptions import SuspiciousOperation
+
+    raise SuspiciousOperation("тест")
+
+
+def _raise_server_error(request):
+    raise RuntimeError("тест")
+
+
+def _error_urlpatterns():
+    from django.urls import include, path
+
+    return [
+        path("test-errors/403/", _raise_permission_denied),
+        path("test-errors/400/", _raise_bad_request),
+        path("test-errors/500/", _raise_server_error),
+        path("", include("book_sharing_settings.urls")),
+    ]
+
+
+urlpatterns = _error_urlpatterns()
+
+
+@override_settings(ROOT_URLCONF=__name__)
+class ErrorPagesTests(TestCase):
+    """Власні сторінки помилок замість стандартних «Not Found» / «Server Error» Django."""
+
+    def assert_error_page(self, response, status, heading):
+        self.assertEqual(response.status_code, status)
+        self.assertContains(response, heading, status_code=status)
+        self.assertContains(response, 'class="error-code"', status_code=status)
+        self.assertContains(response, reverse("book_library:home"), status_code=status)
+        # Банер кукі й перемикач мови сторінкам помилок не потрібні (500 рендериться без контексту).
+        self.assertNotContains(response, "data-cookie-banner", status_code=status)
+
+    def test_404(self):
+        response = self.client.get("/nemaie-takoi-storinky/")
+        self.assertTemplateUsed(response, "404.html")
+        self.assert_error_page(response, 404, "Сторінку не знайдено")
+
+    def test_404_for_logged_in_user(self):
+        user = User.objects.create_user(username="reader", password="parol-parol-42")
+        self.client.force_login(user)
+        self.assert_error_page(self.client.get("/nemaie-takoi-storinky/"), 404, "Сторінку не знайдено")
+
+    def test_403_offers_login_to_anonymous(self):
+        with self.assertLogs("django.request", "WARNING"):
+            response = self.client.get("/test-errors/403/")
+        self.assert_error_page(response, 403, "Доступ заборонено")
+        self.assertContains(response, reverse("accounts:login") + "?next=/test-errors/403/", status_code=403)
+
+    def test_403_for_logged_in_user_has_no_login_button(self):
+        user = User.objects.create_user(username="reader", password="parol-parol-42")
+        self.client.force_login(user)
+        with self.assertLogs("django.request", "WARNING"):
+            response = self.client.get("/test-errors/403/")
+        self.assert_error_page(response, 403, "Доступ заборонено")
+        self.assertNotContains(response, reverse("accounts:login"), status_code=403)
+
+    def test_400(self):
+        with self.assertLogs("django.security", "ERROR"):
+            response = self.client.get("/test-errors/400/")
+        self.assert_error_page(response, 400, "Некоректний запит")
+
+    def test_500_renders_without_context(self):
+        self.client.raise_request_exception = False
+        with self.assertLogs("django.request", "ERROR"):
+            response = self.client.get("/test-errors/500/")
+        self.assert_error_page(response, 500, "Щось пішло не так")
+        self.assertContains(response, 'lang="uk"', status_code=500)
+
+    def test_csrf_failure(self):
+        client = Client(enforce_csrf_checks=True)
+        with self.assertLogs("django.security.csrf", "WARNING"):
+            response = client.post(reverse("accounts:login"), {"username": "x", "password": "y"})
+        self.assert_error_page(response, 403, "Сторінка застаріла")
+
+    def test_error_page_follows_language(self):
+        with translation.override("en"):
+            response = self.client.get("/nemaie-takoi-storinky/", HTTP_ACCEPT_LANGUAGE="en")
+        self.assertContains(response, "Page not found", status_code=404)

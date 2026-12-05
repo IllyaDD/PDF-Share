@@ -1,0 +1,20 @@
+{% extends "auth_base.html" %}
+{% load i18n %}
+{# Сторінки помилок. 500.html і 403_csrf.html Django рендерить без request і контекст-процесорів, #}
+{# тож тут лише те, що працює без контексту: static, url, translate. Без мови, теми й банера кукі. #}
+
+{% block auth_prefs %}{% endblock %}
+{% block cookie_banner %}{% endblock %}
+
+{% block auth_card %}
+  <div class="error-card">
+    <p class="error-code" aria-hidden="true">{% block error_code %}{% endblock %}</p>
+    <h1>{% block error_heading %}{% endblock %}</h1>
+    <p class="auth-lead">{% block error_text %}{% endblock %}</p>
+    <div class="error-actions">
+      {% block error_actions %}
+        <a class="btn btn-primary" href="{% url 'book_library:home' %}">{% translate "На головну" %}</a>
+      {% endblock %}
+    </div>
+  </div>
+{% endblock %}

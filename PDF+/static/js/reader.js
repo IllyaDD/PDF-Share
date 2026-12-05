@@ -9,6 +9,8 @@ const viewer = document.getElementById("pdf-viewer");
 if (viewer) {
   const pdfjsLib = await import(viewer.dataset.pdfjsUrl);
   pdfjsLib.GlobalWorkerOptions.workerSrc = viewer.dataset.pdfjsWorkerUrl;
+  const { fitRects } = await import(viewer.dataset.highlightRectsUrl);
+  const { cleanSelectedText, wordEnd, wordStart } = await import(viewer.dataset.selectionTextUrl);
 
   const MIN_SCALE = 0.5;
   const MAX_SCALE = 3;
@@ -142,7 +144,9 @@ if (viewer) {
     }
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
-      throw new Error(payload.error || `HTTP ${response.status}`);
+      const error = new Error(payload.error || `HTTP ${response.status}`);
+      error.status = response.status;
+      throw error;
     }
     return payload;
   }
@@ -578,13 +582,41 @@ if (viewer) {
     activeId = null;
   }
 
+  // Межа виділення посеред слова зсувається до краю слова, інакше нотатка починається з
+  // уламка («ичний період»). Працює в межах текстового вузла: слово, яке PDF.js розбив на два
+  // span, розшириться лише до краю свого шматка. Повертає, чи змінився діапазон.
+  function snapToWords(range) {
+    const { startContainer, startOffset, endContainer, endOffset } = range;
+    let changed = false;
+    if (startContainer.nodeType === Node.TEXT_NODE) {
+      const offset = wordStart(startContainer.data, startOffset);
+      if (offset !== startOffset) {
+        range.setStart(startContainer, offset);
+        changed = true;
+      }
+    }
+    if (endContainer.nodeType === Node.TEXT_NODE) {
+      const offset = wordEnd(endContainer.data, endOffset);
+      if (offset !== endOffset) {
+        range.setEnd(endContainer, offset);
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
   function readSelection() {
     const selection = window.getSelection();
     if (!selection || selection.isCollapsed || !selection.rangeCount) {
       return null;
     }
 
-    const range = selection.getRangeAt(0);
+    const range = selection.getRangeAt(0).cloneRange();
+    if (snapToWords(range)) {
+      // Показуємо читачеві саме те, що збережеться; і toString() нижче бере вже ціле слово.
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
     const startPage = range.startContainer.parentElement?.closest(".pdf-page");
     const endPage = range.endContainer.parentElement?.closest(".pdf-page");
 
@@ -600,9 +632,12 @@ if (viewer) {
     }
 
     const canvasRect = canvas.getBoundingClientRect();
-    const coords = [...range.getClientRects()]
-      .filter((rect) => rect.width > 0.5 && rect.height > 0.5)
-      .map((rect) => toPdfRect(rect, canvasRect, viewport));
+    // Прямокутник на кожне слово переповнив би ліміт сервера — зливаємо їх по рядках.
+    const lineRects = fitRects(
+      [...range.getClientRects()].filter((rect) => rect.width > 0.5 && rect.height > 0.5),
+      Number(viewer.dataset.maxRects),
+    );
+    const coords = lineRects.map((rect) => toPdfRect(rect, canvasRect, viewport));
 
     if (!coords.length) {
       return null;
@@ -612,9 +647,24 @@ if (viewer) {
     return {
       page_number: pageNumber,
       coords,
-      selected_text: selection.toString(),
+      // selection.toString(), а не range: лише він ставить \n на <br> кінців рядків.
+      selected_text: cleanSelectedText(selection.toString()),
       anchor: { x: last.left + last.width / 2, y: last.top },
     };
+  }
+
+  // Зрозумілий текст замість технічного «coords: …» з валідатора.
+  function saveErrorText(error) {
+    if (error.status === undefined) {
+      return gettext("Не вдалося зв'язатися із сервером. Перевірте з'єднання й спробуйте ще раз.");
+    }
+    if (error.status === 403) {
+      return gettext("Сесія завершилась. Оновіть сторінку й увійдіть знову.");
+    }
+    if (error.status === 400 && error.message.startsWith("coords")) {
+      return gettext("Фрагмент завеликий для одного виділення. Виділіть менше тексту.");
+    }
+    return gettext("Не вдалося зберегти виділення. Спробуйте ще раз.");
   }
 
   // withNote — одразу відкрити попап нотатки біля щойно створеного виділення.
@@ -646,7 +696,7 @@ if (viewer) {
         popover?.querySelector("[data-note]")?.focus();
       }
     } catch (error) {
-      alert(interpolate(gettext("Не вдалося зберегти виділення: %(error)s"), { error: error.message }, true));
+      alert(saveErrorText(error));
     } finally {
       hidePalette();
     }

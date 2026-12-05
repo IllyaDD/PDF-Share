@@ -1,0 +1,8 @@
+{% extends "error_base.html" %}
+{% load i18n %}
+{# Відмова CSRF-перевірки (django.views.csrf.csrf_failure): рендериться без request. #}
+
+{% block title %}{% translate "Сторінка застаріла" %} — PDF+{% endblock %}
+{% block error_code %}403{% endblock %}
+{% block error_heading %}{% translate "Сторінка застаріла" %}{% endblock %}
+{% block error_text %}{% translate "Форму не вдалося надіслати: сторінку відкрили надто давно або в браузері вимкнені кукі. Оновіть сторінку й спробуйте ще раз." %}{% endblock %}

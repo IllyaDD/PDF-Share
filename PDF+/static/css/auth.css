@@ -215,3 +215,26 @@
   width: 100%;
   min-height: 3rem;
 }
+
+/* ==========================================================================
+   Сторінки помилок (error_base.html) — той самий каркас, що й вхід.
+   ========================================================================== */
+
+.error-card {
+  text-align: center;
+}
+
+.error-code {
+  margin-bottom: .5rem;
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--app-primary);
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+}

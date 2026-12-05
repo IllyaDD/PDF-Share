@@ -1,0 +1,7 @@
+{% extends "error_base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Некоректний запит" %} — PDF+{% endblock %}
+{% block error_code %}400{% endblock %}
+{% block error_heading %}{% translate "Некоректний запит" %}{% endblock %}
+{% block error_text %}{% translate "Сервер не зміг обробити цей запит. Перевірте адресу або поверніться на головну." %}{% endblock %}
