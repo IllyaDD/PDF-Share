@@ -64,3 +64,15 @@ export function cleanSelectedText(text) {
     .replace(/[^\S\n]{2,}/g, " ")
     .trim();
 }
+
+// Цитата для картки нотатки: не довша за limit, обрізана по межі слова й з «…», щоб у панелі
+// не стояв обрубок («будівництв»). Слово без пробілів довше за limit ріжеться посередині.
+export function previewText(text, limit) {
+  if (text.length <= limit) {
+    return text;
+  }
+  const cut = text.slice(0, limit);
+  const space = cut.search(/\s\S*$/u);
+  const head = space > 0 ? cut.slice(0, space) : cut;
+  return `${head.replace(/[\s,;:–—-]+$/u, "")}…`;
+}

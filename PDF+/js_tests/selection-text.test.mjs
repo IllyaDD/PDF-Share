@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { cleanSelectedText, wordEnd, wordStart } from "../static/js/selection-text.js";
+import { cleanSelectedText, previewText, wordEnd, wordStart } from "../static/js/selection-text.js";
 
 const LINE = "Попередній історичний період заклав підвалини";
 
@@ -68,4 +68,24 @@ test("дефіс із пробілом посеред рядка не чіпає
 
 test("пробіли по краях обрізаються", () => {
   assert.equal(cleanSelectedText("  \nтекст\n "), "текст");
+});
+
+test("коротка цитата не обрізається", () => {
+  assert.equal(previewText("Світові війни", 220), "Світові війни");
+});
+
+test("довга цитата обрізається по межі слова з «…»", () => {
+  const text = "програмами індустріального будівництва, які часто завдавали";
+  const preview = previewText(text, text.indexOf("будівництва") + 8); // ліміт посеред слова
+  assert.equal(preview, "програмами індустріального…");
+});
+
+test("розділовий знак перед обрізкою прибирається", () => {
+  const text = "будівництва, які часто";
+  assert.equal(previewText(text, text.indexOf("часто") + 2), "будівництва, які…");
+  assert.equal(previewText(text, text.indexOf("які") + 1), "будівництва…");
+});
+
+test("слово без пробілів довше за ліміт ріжеться посередині", () => {
+  assert.equal(previewText("а".repeat(10), 4), "аааа…");
 });

@@ -10,13 +10,15 @@ if (viewer) {
   const pdfjsLib = await import(viewer.dataset.pdfjsUrl);
   pdfjsLib.GlobalWorkerOptions.workerSrc = viewer.dataset.pdfjsWorkerUrl;
   const { fitRects } = await import(viewer.dataset.highlightRectsUrl);
-  const { cleanSelectedText, wordEnd, wordStart } = await import(viewer.dataset.selectionTextUrl);
+  const { cleanSelectedText, previewText, wordEnd, wordStart } = await import(viewer.dataset.selectionTextUrl);
 
   const MIN_SCALE = 0.5;
   const MAX_SCALE = 3;
   // Сторінка вважається поточною, щойно її верх підійшов до верху в'юера ближче за цей відступ.
   const PAGE_ANCHOR_OFFSET = 40;
   const PROGRESS_SAVE_DELAY = 1500;
+  // Довжина цитати в картці нотатки — та сама, що й truncatechars:220 у annotation_item.html.
+  const QUOTE_PREVIEW_LENGTH = 220;
 
   const canAnnotate = viewer.dataset.canAnnotate === "1";
   const csrfToken = viewer.dataset.csrfToken;
@@ -247,7 +249,7 @@ if (viewer) {
     if (annotation.text) {
       const quote = document.createElement("blockquote");
       quote.style.setProperty("--quote-color", annotation.color);
-      quote.textContent = `«${annotation.text.slice(0, 220)}»`;
+      quote.textContent = `«${previewText(annotation.text, QUOTE_PREVIEW_LENGTH)}»`;
       card.append(quote);
     }
 
