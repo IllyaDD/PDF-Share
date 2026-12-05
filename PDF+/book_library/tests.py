@@ -1,4 +1,5 @@
 import pymupdf
+from annotations.validators import MAX_RECTS
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
@@ -576,6 +577,8 @@ class ReaderWiringTests(TestCase):
     def test_pdfjs_assets_are_wired(self):
         self.assertContains(self.response, "/static/vendor/pdfjs/pdf.min.mjs")
         self.assertContains(self.response, "/static/vendor/pdfjs/pdf.worker.min.mjs")
+        self.assertContains(self.response, 'data-highlight-rects-url="/static/js/highlight-rects.js"')
+        self.assertContains(self.response, f'data-max-rects="{MAX_RECTS}"')
         self.assertContains(self.response, "/static/vendor/pdfjs/text_layer.css")
 
     def test_reader_module_loaded_as_esm(self):

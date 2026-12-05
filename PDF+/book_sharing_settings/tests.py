@@ -23,7 +23,7 @@ from sharing.models import Group, GroupAccess, GroupMembership, ShareLink
 from users.models import User
 
 from .consent import CONSENT_ALL, CONSENT_COOKIE, CONSENT_MAX_AGE, CONSENT_NECESSARY
-from .dashboard import dashboard_callback
+from .dashboard import dashboard_callback, environment_callback
 from .testing import FILESYSTEM_STORAGES
 
 TEST_MEDIA_ROOT = tempfile.mkdtemp(prefix="pdfplus-test-media-")
@@ -119,15 +119,24 @@ class DashboardTests(TestCase):
         return dashboard_callback(request, {})
 
     def test_stats_count_business_objects(self):
-        stats = {item["title"]: item["value"] for item in self._context()["stats"]}
-        self.assertEqual(stats["Users"], 2)
-        self.assertEqual(stats["Group owners"], 1)
-        self.assertEqual(stats["Group members"], 1)
-        self.assertEqual(stats["Books"], 1)
-        self.assertEqual(stats["Folders"], 1)
-        self.assertEqual(stats["Annotations"], 1)
-        self.assertEqual(stats["Groups"], 1)
-        self.assertEqual(stats["Active share links"], 1)
+        stats = {str(item["title"]): item["value"] for item in self._context()["stats"]}
+        self.assertEqual(stats["Користувачі"], 2)
+        self.assertEqual(stats["Організатори груп"], 1)
+        self.assertEqual(stats["Учасники груп"], 1)
+        self.assertEqual(stats["Книги"], 1)
+        self.assertEqual(stats["Теки"], 1)
+        self.assertEqual(stats["Нотатки"], 1)
+        self.assertEqual(stats["Групи"], 1)
+        self.assertEqual(stats["Активні посилання"], 1)
+
+    def test_labels_follow_active_language(self):
+        with translation.override("en"):
+            context = self._context()
+            titles = [str(item["title"]) for item in context["stats"]]
+        self.assertIn("Group owners", titles)
+        self.assertIn("Active share links", titles)
+        labels = [d["label"] for d in json.loads(context["activity_chart"])["datasets"]]
+        self.assertEqual(labels, ["Users", "Books", "Notes"])
 
     def test_chart_covers_last_30_days_ending_today(self):
         chart = json.loads(self._context()["activity_chart"])
@@ -141,9 +150,9 @@ class DashboardTests(TestCase):
 
         chart = json.loads(self._context()["activity_chart"])
         by_label = {d["label"]: d["data"] for d in chart["datasets"]}
-        self.assertEqual(by_label["Users"][-1], 2)
-        self.assertEqual(by_label["Annotations"][-1], 1)
-        self.assertEqual(sum(by_label["Books"]), 0)
+        self.assertEqual(by_label["Користувачі"][-1], 2)
+        self.assertEqual(by_label["Нотатки"][-1], 1)
+        self.assertEqual(sum(by_label["Книги"]), 0)
 
     def test_index_renders_stats_and_chart(self):
         root = User.objects.create_superuser(
@@ -151,9 +160,29 @@ class DashboardTests(TestCase):
         )
         self.client.force_login(root)
         response = self.client.get(reverse("admin:index"))
-        self.assertContains(response, "Group owners")
-        self.assertContains(response, "Active share links")
+        self.assertContains(response, "Організатори груп")
+        self.assertContains(response, "Активні посилання")
+        self.assertContains(response, "Активність за останні 30 днів")
         self.assertContains(response, 'data-type="line"')
+        self.assertNotContains(response, "Group owners")
+        self.assertNotContains(response, "Activity")
+
+    def test_sidebar_is_ukrainian(self):
+        root = User.objects.create_superuser(
+            username="root", email="root@example.com", password="parol-parol-42"
+        )
+        self.client.force_login(root)
+        response = self.client.get(reverse("admin:index"))
+        for label in ("Огляд", "Панель керування", "Бібліотека", "Спільний доступ"):
+            with self.subTest(label=label):
+                self.assertContains(response, label)
+
+    def test_environment_badge_is_translated(self):
+        request = RequestFactory().get("/")
+        with self.settings(DEBUG=False):
+            self.assertEqual(str(environment_callback(request)[0]), "Робочий сервер")
+        with self.settings(DEBUG=True):
+            self.assertEqual(str(environment_callback(request)[0]), "Розробка")
 
 
 class AdminLoginRedirectTests(TestCase):

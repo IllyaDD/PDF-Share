@@ -51,6 +51,12 @@ uv run python manage.py test book_library.tests.UploadValidationTests
 uv run python manage.py test book_library.tests.UploadValidationTests.test_password_protected_pdf_rejected
 ```
 
+JS-тести — чисті функції з `static/js` на `node:test`, без залежностей (Node 22.7+), з кореня:
+
+```bash
+node --test "PDF+/js_tests/*.test.mjs"
+```
+
 Лінт — `ruff` не встановлений у `.venv`, запускається через `uvx`:
 
 ```bash
@@ -153,6 +159,11 @@ Blob може належати кільком книгам: «Додати у с
 `Layer` — один на пару (книга, користувач), унікальність на рівні БД. Координати
 зберігаються як список прямокутників у PDF user space, тому масштаб читалки на них не
 впливає. Палітра кольорів живе в `Annotation.PALETTE` — шаблон і валідатор беруть її звідти.
+
+`reader.js` не шле `range.getClientRects()` як є: текстовий шар PDF.js часто дає span на
+кожне слово, і велике виділення перевищило б `MAX_RECTS`. `static/js/highlight-rects.fitRects()`
+зливає прямокутники по рядках, а якщо й так не вкладається в ліміт (його читалка бере з
+`data-max-rects`) — кожен рядок цілком. Ліміт на сервері не послаблюй.
 
 `annotations/validators.py` перевіряє кожне поле payload'у перед записом у `JSONField`
 (структура прямокутників, ліміти `MAX_RECTS`/`MAX_NOTE_LENGTH`, hex-колір). `PayloadError`

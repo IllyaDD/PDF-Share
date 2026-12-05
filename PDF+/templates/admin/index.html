@@ -19,7 +19,8 @@
     </div>
 
     <div class="mb-8">
-        {% component "unfold/components/card.html" with title="Activity — last 30 days" %}
+        {% translate "Активність за останні 30 днів" as activity_title %}
+        {% component "unfold/components/card.html" with title=activity_title %}
             {% component "unfold/components/chart/line.html" with data=activity_chart height=320 %}{% endcomponent %}
 
             <ul class="flex flex-wrap justify-end mt-4 text-sm text-subtle" style="gap: 8px 24px">

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PDF+\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:22+0200\n"
+"POT-Creation-Date: 2026-12-05 13:27+0200\n"
 "PO-Revision-Date: 2026-10-12 00:00+0000\n"
 "Last-Translator: IllyaDD\n"
 "Language-Team: English\n"
@@ -23,6 +23,7 @@ msgstr "a JSON object is expected"
 #: book_library/templates/book_library/book_reader.html:71
 #: book_library/templates/book_library/welcome_content.html:65
 #: book_library/templates/book_library/welcome_content.html:90
+#: book_sharing_settings/dashboard.py:44 book_sharing_settings/settings.py:299
 #: sharing/templates/sharing/group_list.html:4 sharing/views.py:31
 #: sharing/views.py:69 templates/partials/sidebar.html:38
 msgid "Групи"
@@ -78,6 +79,7 @@ msgstr "List of rectangles in PDF user space: [{x0, y0, x1, y1}, ...]"
 
 #: annotations/templates/annotations/annotation_list.html:4
 #: annotations/views.py:64 book_library/templates/book_library/library.html:85
+#: book_sharing_settings/dashboard.py:20 book_sharing_settings/dashboard.py:43
 msgid "Нотатки"
 msgstr "Notes"
 
@@ -266,7 +268,8 @@ msgstr "these fields cannot be changed: %(fields)s"
 msgid "нема що оновлювати"
 msgstr "nothing to update"
 
-#: annotations/views.py:62 book_library/views.py:53 book_library/views.py:349
+#: annotations/views.py:62 book_library/apps.py:7 book_library/views.py:53
+#: book_library/views.py:349 book_sharing_settings/settings.py:279
 msgid "Бібліотека"
 msgstr "Library"
 
@@ -601,6 +604,7 @@ msgid "Надати доступ групі"
 msgstr "Give a group access"
 
 #: book_library/templates/book_library/book_detail.html:219
+#: book_sharing_settings/settings.py:295 sharing/apps.py:7
 msgid "Спільний доступ"
 msgstr "Sharing"
 
@@ -1095,7 +1099,8 @@ msgstr "Search this folder and subfolders…,Search the whole library…"
 #: book_library/templates/book_library/library.html:55
 #: book_library/templates/book_library/library.html:71
 #: book_library/templates/book_library/shared_with_me.html:8
-#: book_library/views.py:80 templates/partials/sidebar.html:23
+#: book_library/views.py:80 book_sharing_settings/dashboard.py:42
+#: book_sharing_settings/settings.py:288 templates/partials/sidebar.html:23
 msgid "Теки"
 msgstr "Folders"
 
@@ -1103,7 +1108,8 @@ msgstr "Folders"
 #: book_library/templates/book_library/library.html:78
 #: book_library/templates/book_library/library.html:127
 #: book_library/templates/book_library/shared_with_me.html:15
-#: book_library/views.py:81
+#: book_library/views.py:81 book_sharing_settings/dashboard.py:19
+#: book_sharing_settings/dashboard.py:41 book_sharing_settings/settings.py:283
 msgid "Книги"
 msgstr "Books"
 
@@ -1354,6 +1360,7 @@ msgstr ""
 "reader — the organizer's layer is read-only."
 
 #: book_library/templates/book_library/welcome_content.html:92
+#: book_sharing_settings/settings.py:304
 #: sharing/templates/sharing/link_list.html:4
 #: sharing/templates/sharing/link_list.html:20 sharing/views.py:295
 #: templates/partials/sidebar.html:59
@@ -1550,6 +1557,39 @@ msgstr "“%(title)s” moved to folder “%(folder)s”."
 #, python-format
 msgid "«%(title)s» прибрано з теки."
 msgstr "“%(title)s” removed from its folder."
+
+#: book_sharing_settings/dashboard.py:18 book_sharing_settings/dashboard.py:38
+#: book_sharing_settings/settings.py:272 users/apps.py:7
+msgid "Користувачі"
+msgstr "Users"
+
+#: book_sharing_settings/dashboard.py:26
+msgid "Розробка"
+msgstr "Development"
+
+#: book_sharing_settings/dashboard.py:27
+msgid "Робочий сервер"
+msgstr "Production"
+
+#: book_sharing_settings/dashboard.py:39
+msgid "Організатори груп"
+msgstr "Group owners"
+
+#: book_sharing_settings/dashboard.py:40
+msgid "Учасники груп"
+msgstr "Group members"
+
+#: book_sharing_settings/dashboard.py:45
+msgid "Активні посилання"
+msgstr "Active share links"
+
+#: book_sharing_settings/settings.py:264
+msgid "Огляд"
+msgstr "Overview"
+
+#: book_sharing_settings/settings.py:267
+msgid "Панель керування"
+msgstr "Dashboard"
 
 #: sharing/forms.py:21
 msgid "Назва групи"
@@ -2084,6 +2124,10 @@ msgstr "The link has expired."
 #: templates/admin/index.html:5
 msgid "Django site admin"
 msgstr "Django site admin"
+
+#: templates/admin/index.html:22
+msgid "Активність за останні 30 днів"
+msgstr "Activity — last 30 days"
 
 #: templates/nav.html:8
 msgid "Меню"

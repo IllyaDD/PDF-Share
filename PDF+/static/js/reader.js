@@ -9,6 +9,7 @@ const viewer = document.getElementById("pdf-viewer");
 if (viewer) {
   const pdfjsLib = await import(viewer.dataset.pdfjsUrl);
   pdfjsLib.GlobalWorkerOptions.workerSrc = viewer.dataset.pdfjsWorkerUrl;
+  const { fitRects } = await import(viewer.dataset.highlightRectsUrl);
 
   const MIN_SCALE = 0.5;
   const MAX_SCALE = 3;
@@ -600,9 +601,12 @@ if (viewer) {
     }
 
     const canvasRect = canvas.getBoundingClientRect();
-    const coords = [...range.getClientRects()]
-      .filter((rect) => rect.width > 0.5 && rect.height > 0.5)
-      .map((rect) => toPdfRect(rect, canvasRect, viewport));
+    // Прямокутник на кожне слово переповнив би ліміт сервера — зливаємо їх по рядках.
+    const lineRects = fitRects(
+      [...range.getClientRects()].filter((rect) => rect.width > 0.5 && rect.height > 0.5),
+      Number(viewer.dataset.maxRects),
+    );
+    const coords = lineRects.map((rect) => toPdfRect(rect, canvasRect, viewport));
 
     if (!coords.length) {
       return null;

@@ -4,6 +4,7 @@ from pathlib import Path
 from decouple import Csv, config
 from django.contrib.messages import constants as messages
 from django.urls import reverse_lazy
+from django.utils.translation import gettext_lazy as _
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -260,47 +261,47 @@ UNFOLD = {
         "show_all_applications": False,
         "navigation": [
             {
-                "title": "Overview",
+                "title": _("Огляд"),
                 "items": [
                     {
-                        "title": "Dashboard",
+                        "title": _("Панель керування"),
                         "icon": "dashboard",
                         "link": reverse_lazy("admin:index"),
                     },
                     {
-                        "title": "Users",
+                        "title": _("Користувачі"),
                         "icon": "people",
                         "link": reverse_lazy("admin:users_user_changelist"),
                     },
                 ],
             },
             {
-                "title": "Library",
+                "title": _("Бібліотека"),
                 "separator": True,
                 "items": [
                     {
-                        "title": "Books",
+                        "title": _("Книги"),
                         "icon": "menu_book",
                         "link": reverse_lazy("admin:book_library_book_changelist"),
                     },
                     {
-                        "title": "Folders",
+                        "title": _("Теки"),
                         "icon": "folder",
                         "link": reverse_lazy("admin:book_library_folder_changelist"),
                     },
                 ],
             },
             {
-                "title": "Sharing",
+                "title": _("Спільний доступ"),
                 "separator": True,
                 "items": [
                     {
-                        "title": "Groups",
+                        "title": _("Групи"),
                         "icon": "groups",
                         "link": reverse_lazy("admin:sharing_group_changelist"),
                     },
                     {
-                        "title": "Share links",
+                        "title": _("Посилання"),
                         "icon": "link",
                         "link": reverse_lazy("admin:sharing_sharelink_changelist"),
                     },

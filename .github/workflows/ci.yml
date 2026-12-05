@@ -77,6 +77,16 @@ jobs:
         working-directory: PDF+
         run: uv run python manage.py test --parallel
 
+      # Чисті функції фронтенду (static/js) — node:test без залежностей. Модулі в static/js
+      # без package.json, тож потрібен Node з розпізнаванням ESM за синтаксисом (22.7+).
+      # Шлях — glob у лапках: з Node 22 аргументи --test розбираються як шаблони, не теки.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: JS-тести
+        run: node --test "PDF+/js_tests/*.test.mjs"
+
   docker:
     # Образ має збиратися: Dockerfile і .dockerignore ламаються непомітно, бо локально
     # їх ніхто не збирає. Push нікуди не йде — образ будує сам сервер у deploy.sh.

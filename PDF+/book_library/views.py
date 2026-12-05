@@ -20,7 +20,7 @@ from annotations.serializers import (
     ReaderNoteGroupSerializer,
     serialize_shared_layers,
 )
-from annotations.validators import MAX_NOTE_LENGTH, PayloadError, parse_page_number
+from annotations.validators import MAX_NOTE_LENGTH, MAX_RECTS, PayloadError, parse_page_number
 from sharing.models import Group, GroupAccess, ShareLink
 
 from .access import (
@@ -616,6 +616,7 @@ def book_reader_view(request, pk):
             "login_url": reverse("accounts:login"),
             "palette": Annotation.PALETTE,
             "max_note_length": MAX_NOTE_LENGTH,
+            "max_rects": MAX_RECTS,
             "annotations_data": ReaderAnnotationSerializer(annotations, many=True).data,
             "note_groups_data": ReaderNoteGroupSerializer(note_groups, many=True).data,
             "shared_layers_data": serialize_shared_layers(
